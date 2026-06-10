@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Thomas Henry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rouge:      #cc0000;
+      --rouge-vif:  #e60000;
+      --rouge-glow: #cc000033;
+    }
+    [data-theme="dark"] {
+      --bg:         #0a0a0a;
+      --bg-2:       #111111;
+      --bg-3:       #1a1a1a;
+      --border:     #2a2a2a;
+      --text:       #f0f0f0;
+      --text-muted: #888888;
+      --nav-bg:     rgba(10,10,10,0.95);
+      --grid-line:  #cc000010;
+      --card-bg:    #1a1a1a;
+      --card-hover-shadow: rgba(204,0,0,0.2);
+      --hero-right: #1a0000;
+      --stat-bg:    rgba(17,17,17,0.9);
+      --input-bg:   #1a1a1a;
+      --footer-bg:  #0a0a0a;
+      --toggle-bg:  #2a2a2a;
+      --toggle-icon:#f0f0f0;
+      --scanline:   rgba(0,0,0,0.04);
+    }
+    [data-theme="light"] {
+      --bg:         #ffffff;
+      --bg-2:       #f7f7f7;
+      --bg-3:       #efefef;
+      --border:     #dddddd;
+      --text:       #111111;
+      --text-muted: #888888;
+      --nav-bg:     rgba(255,255,255,0.97);
+      --grid-line:  #cc000008;
+      --card-bg:    #ffffff;
+      --card-hover-shadow: rgba(204,0,0,0.12);
+      --hero-right: #fff0f0;
+      --stat-bg:    #f7f7f7;
+      --input-bg:   #ffffff;
+      --footer-bg:  #ffffff;
+      --toggle-bg:  #efefef;
+      --toggle-icon:#111111;
+      --scanline:   rgba(0,0,0,0.012);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+      transition: background 0.3s, color 0.3s;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg,   transparent, transparent 39px, var(--grid-line) 40px),
+        repeating-linear-gradient(90deg,  transparent, transparent 39px, var(--grid-line) 40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--rouge);
+      backdrop-filter: blur(8px);
+    }
+    .nav-left { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--rouge-vif);
+      letter-spacing: 4px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-logo span { color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    nav ul a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--rouge-vif);
+      transition: width 0.3s;
+    }
+    nav ul a:hover { color: var(--text); }
+    nav ul a:hover::after { width: 100%; }
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--toggle-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--rouge); }
+    .theme-toggle-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .theme-toggle-btn.active {
+      background: var(--rouge);
+      color: #fff;
+      box-shadow: 0 0 10px var(--rouge-glow);
+    }
+
+    /* ── Hamburger mobile ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .page { display: none; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page.active { animation: fadeIn 0.35s ease-out; }
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent, transparent 2px,
+        var(--scanline) 2px, var(--scanline) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 8rem;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 40%, var(--hero-right) 100%);
+      border-left: 2px solid var(--rouge);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--rouge-vif);
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--rouge-vif);
+    }
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    h1 .accent { color: var(--rouge-vif); text-shadow: 0 0 30px var(--rouge-glow); }
+    .hero-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.7;
+      border-left: 2px solid var(--rouge);
+      padding-left: 1rem;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+    .btn-primary { background: var(--rouge); color: #fff; box-shadow: 0 4px 20px var(--rouge-glow); }
+    .btn-primary:hover { background: var(--rouge-vif); transform: translateY(-2px); box-shadow: 0 6px 30px rgba(204,0,0,0.35); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--rouge); }
+    .btn-outline:hover { background: rgba(204,0,0,0.07); transform: translateY(-2px); }
+    .hero-deco {
+      position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; opacity: 0.6;
+    }
+    .deco-line { width: 2px; height: 80px; background: linear-gradient(to bottom, transparent, var(--rouge), transparent); }
+    .deco-diamond { width: 12px; height: 12px; background: var(--rouge-vif); transform: rotate(45deg); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .stats-bar {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(3,1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--stat-bg);
+    }
+    .stat { padding: 2rem; text-align: center; border-right: 1px solid var(--border); transition: background 0.3s; }
+    .stat:last-child { border-right: none; }
+    .stat:hover { background: rgba(204,0,0,0.04); }
+    .stat-num { font-family:'Orbitron',monospace; font-size:2.2rem; font-weight:900; color:var(--rouge-vif); }
+    .stat-label { font-size:0.75rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-top:0.3rem; }
+    section { position: relative; z-index: 1; padding: 6rem 8rem; }
+    .section-title { font-family:'Orbitron',monospace; font-size:0.7rem; letter-spacing:5px; color:var(--rouge-vif); text-transform:uppercase; margin-bottom:0.6rem; }
+    h2 {
+      font-family:'Orbitron',monospace; font-size:clamp(1.6rem,3.5vw,2.6rem); font-weight:900;
+      text-transform:uppercase; color:var(--text); margin-bottom:3rem;
+      position:relative; display:inline-block;
+    }
+    h2::after { content:''; position:absolute; bottom:-8px; left:0; width:60px; height:2px; background:var(--rouge-vif); }
+    #projets-section { background: var(--bg-2); }
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1px; }
+    .card {
+      background: var(--card-bg); padding: 2rem;
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+      transition: all 0.3s; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .card::before {
+      content:''; position:absolute; top:0; left:-100%;
+      width:100%; height:100%;
+      background: linear-gradient(90deg, transparent, rgba(204,0,0,0.04), transparent);
+      transition: left 0.5s;
+    }
+    .card:hover::before { left: 100%; }
+    .card:hover { border-color: var(--rouge); box-shadow: 0 8px 32px var(--card-hover-shadow); transform: translateY(-4px); }
+    .card-tag { font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--rouge-vif); letter-spacing:3px; text-transform:uppercase; }
+    .card h3 { font-family:'Orbitron',monospace; font-size:1.1rem; font-weight:700; color:var(--text); }
+    .card p { font-size:0.9rem; color:var(--text-muted); line-height:1.6; flex:1; }
+    .card-corner { position:absolute; top:0; right:0; width:18px; height:18px; border-bottom:18px solid var(--rouge); border-left:18px solid transparent; }
+    .card-cta { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--rouge-vif); letter-spacing:2px; text-transform:uppercase; display:flex; align-items:center; gap:0.4rem; margin-top:0.4rem; transition:gap 0.2s; }
+    .card:hover .card-cta { gap: 0.8rem; }
+    .card-cta::after { content: '→'; }
+    #competences-section { background: var(--bg); }
+    .skills-list { display:flex; flex-direction:column; gap:1.2rem; max-width:600px; }
+    .skill-item { display:flex; flex-direction:column; gap:0.4rem; }
+    .skill-header { display:flex; justify-content:space-between; font-family:'Share Tech Mono',monospace; font-size:0.8rem; letter-spacing:2px; color:var(--text-muted); }
+    .skill-pct { color: var(--rouge-vif); }
+    .skill-bar { height:4px; background:var(--border); }
+    .skill-fill {
+      height:100%;
+      background:linear-gradient(90deg,var(--rouge),var(--rouge-vif));
+      transform:scaleX(0);
+      transform-origin:left;
+      transition: transform 1.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .skill-fill.animated { transform: scaleX(1); }
+    #contact-section { background: var(--bg-2); border-top: 1px solid var(--border); }
+    .contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .contact-info p { color:var(--text-muted); line-height:1.8; margin-bottom:2rem; }
+    .contact-links { display:flex; flex-direction:column; gap:0.8rem; }
+    .contact-link { display:flex; align-items:center; gap:0.8rem; color:var(--text-muted); text-decoration:none; font-family:'Share Tech Mono',monospace; font-size:0.85rem; transition:color 0.2s; }
+    .contact-link:hover { color: var(--rouge-vif); }
+    .contact-link span { width:6px; height:6px; background:var(--rouge); display:inline-block; transform:rotate(45deg); flex-shrink:0; }
+    .contact-form { display:flex; flex-direction:column; gap:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:0.4rem; }
+    .form-group label { font-family:'Share Tech Mono',monospace; font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--rouge-vif); }
+    .form-group input, .form-group textarea {
+      background: var(--input-bg); border: 1px solid var(--border);
+      color: var(--text); font-family:'Rajdhani',sans-serif; font-size:1rem;
+      padding: 0.75rem 1rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; resize: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--rouge); box-shadow: 0 0 12px var(--rouge-glow); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-muted); opacity: 0.6; }
+
+    /* ── Feedback formulaire ── */
+    .form-feedback {
+      font-family:'Share Tech Mono',monospace;
+      font-size:0.8rem;
+      letter-spacing:2px;
+      padding: 0.7rem 1rem;
+      border-left: 2px solid var(--rouge-vif);
+      display: none;
+    }
+    .form-feedback.success { color: #00e676; border-color: #00e676; background: rgba(0,230,118,0.06); }
+    .form-feedback.error   { color: var(--rouge-vif); background: rgba(204,0,0,0.06); }
+    .form-feedback.visible { display: block; }
+
+    .projet-page { min-height:100vh; padding-top:64px; }
+    .projet-hero { position:relative; padding:5rem 8rem 4rem; background:var(--bg-2); border-bottom:1px solid var(--rouge); overflow:hidden; }
+    .projet-hero::before {
+      content:''; position:absolute; inset:0;
+      background:repeating-linear-gradient(-45deg,transparent,transparent 20px,rgba(204,0,0,0.02) 20px,rgba(204,0,0,0.02) 21px);
+    }
+    .back-btn {
+      font-family:'Share Tech Mono',monospace; font-size:0.75rem; letter-spacing:3px;
+      text-transform:uppercase; color:var(--text-muted); background:none; border:none;
+      cursor:pointer; display:flex; align-items:center; gap:0.5rem; margin-bottom:2rem;
+      transition:color 0.2s; padding:0;
+    }
+    .back-btn:hover { color: var(--rouge-vif); }
+    .back-btn::before { content:'←'; font-size:1rem; }
+    .projet-tag { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--rouge-vif); letter-spacing:4px; text-transform:uppercase; margin-bottom:1rem; }
+    .projet-titre { font-family:'Orbitron',monospace; font-size:clamp(2rem,5vw,3.8rem); font-weight:900; text-transform:uppercase; line-height:1; color:var(--text); margin-bottom:1.5rem; }
+    .projet-titre .accent { color: var(--rouge-vif); }
+    .projet-description { font-family:'Share Tech Mono',monospace; font-size:0.95rem; color:var(--text-muted); line-height:1.8; max-width:640px; border-left:2px solid var(--rouge); padding-left:1rem; }
+    .projet-meta { display:flex; gap:2rem; margin-top:2.5rem; flex-wrap:wrap; }
+    .meta-item { display:flex; flex-direction:column; gap:0.3rem; }
+    .meta-label { font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--rouge-vif); }
+    .meta-value { font-family:'Orbitron',monospace; font-size:0.85rem; font-weight:700; color:var(--text); }
+    .projet-body { padding:4rem 8rem; background:var(--bg); display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+    .projet-section-title { font-family:'Orbitron',monospace; font-size:0.65rem; letter-spacing:5px; color:var(--rouge-vif); text-transform:uppercase; margin-bottom:1rem; }
+    .projet-section-h { font-family:'Orbitron',monospace; font-size:1.2rem; font-weight:700; text-transform:uppercase; color:var(--text); margin-bottom:1.2rem; padding-bottom:0.6rem; border-bottom:1px solid var(--border); }
+    .projet-text { font-size:0.95rem; color:var(--text-muted); line-height:1.8; }
+    .tech-list { display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1rem; }
+    .tech-badge { font-family:'Share Tech Mono',monospace; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; padding:0.4rem 0.9rem; border:1px solid var(--rouge); color:var(--rouge-vif); background:rgba(204,0,0,0.06); clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%); }
+    footer { position:relative; z-index:2; background:var(--footer-bg); border-top:1px solid var(--border); padding:1.5rem 8rem; display:flex; justify-content:space-between; align-items:center; }
+    footer p { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--text-muted); letter-spacing:2px; }
+    footer .rog-logo { font-family:'Orbitron',monospace; font-size:0.8rem; color:var(--rouge-vif); letter-spacing:4px; }
+
+    @media (max-width: 900px) {
+      section, footer, .projet-hero, .projet-body { padding-left:1.5rem; padding-right:1.5rem; }
+      #hero { padding: 6rem 1.5rem 4rem; }
+      .stats-bar { grid-template-columns:1fr 1fr; }
+      .contact-inner, .projet-body { grid-template-columns:1fr; }
+      .hero-deco { display:none; }
+      #hero::after { display:none; }
+
+      nav { padding: 0 1.2rem; }
+      nav ul {
+        display: none;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--rouge);
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0;
+        backdrop-filter: blur(8px);
+      }
+      nav ul.open { display: flex; }
+      nav ul li a {
+        display: block;
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+      }
+      .hamburger { display: flex; }
+
+      .projet-hero-inner { flex-direction: column !important; }
+      .projet-hero-inner img { width: 160px !important; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <div class="scanlines"></div>
+
+  <nav>
+    <div class="nav-left">
+      <span class="nav-logo" onclick="showPage('accueil')">PORT<span>FOLIO</span></span>
+    </div>
+    <ul id="nav-menu">
+      <li><a onclick="navTo('accueil')">Accueil</a></li>
+      <li><a onclick="navTo('accueil', 'projets-section')">Projets</a></li>
+      <li><a onclick="navTo('accueil', 'competences-section')">Compétences</a></li>
+      <li><a onclick="navTo('accueil', 'contact-section')">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <div class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">
+        <button class="theme-toggle-btn active" id="btn-dark" title="Thème sombre">🌙</button>
+        <button class="theme-toggle-btn" id="btn-light" title="Thème clair">☀️</button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE ACCUEIL -->
+  <div id="page-accueil" class="page active">
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-tag">Portfolio · 2025</div>
+        <h1>HENRY<br><span class="accent">THOMAS</span></h1>
+        <p class="hero-sub">
+          Etudiant en GEII<br>
+          j'ai différentes passions comme lire, coder.<br>
+          j'ai choisi cette formation pour apprendre à...
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="showPage('accueil', 'projets-section')">Voir les projets</button>
+          <button class="btn btn-outline" onclick="showPage('accueil', 'contact-section')">Me contacter</button>
+        </div>
+      </div>
+      <div class="hero-deco">
+        <div class="deco-line"></div>
+        <div class="deco-diamond"></div>
+        <div class="deco-line"></div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Projets</div></div>
+      <div class="stat"><div class="stat-num">1</div><div class="stat-label">Années d'exp.</div></div>
+      <div class="stat"><div class="stat-num">?</div><div class="stat-label">Technologies</div></div>
+    </div>
+
+    <section id="projets-section">
+      <div class="section-title">// Réalisations</div>
+      <h2>Mes Projets</h2>
+      <div class="projects-grid">
+        <div class="card" onclick="showPage('projet-thermometre')">
+          <div class="card-corner"></div>
+          <div class="card-tag">Électronique</div>
+          <h3>Thermomètre de bain</h3>
+          <p>Construction d'un thermomètre de bain pour bébé, en respectant les exigences du cahier des charges.</p>
+          <div class="card-cta">Voir le projet</div>
+        </div>
+        <div class="card" onclick="showPage('projet-kart')">
+          <div class="card-corner"></div>
+          <div class="card-tag">Mécatronique</div>
+          <h3>Kart électrique</h3>
+          <p>Réalisation d'un kart électrique avec sa télécommande, en respectant les exigences du cahier des charges.</p>
+          <div class="card-cta">Voir le projet</div>
+        </div>
+        <div class="card" onclick="showPage('projet-autonome')">
+          <div class="card-corner"></div>
+          <div class="card-tag">Robotique</div>
+          <h3>Projet Autonome</h3>
+          <p>Description de votre projet. Technologies utilisées, objectif, résultat.</p>
+          <div class="card-cta">Voir le projet</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences-section">
+      <div class="section-title">// Compétences</div>
+      <h2>Mes Compétences</h2>
+      <div class="skills-list" id="skills-list">
+        <div class="skill-item">
+          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-section">
+      <div class="section-title">// Prise de contact</div>
+      <h2>Me Contacter</h2>
+      <div class="contact-inner">
+        <div class="contact-info">
+          <p>Disponible pour des projets freelance,<br>des collaborations ou simplement discuter.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="https://github.com/will123t" target="_blank"><span></span>github.com/Will</a>
+            <a class="contact-link" href="mailto:thomas.henry.geii@gmail.com"><span></span>thomas.henry.geii@gmail.com</a>
+            <a class="contact-link" href="https://linkedin.com/in/votre-profil" target="_blank"><span></span>LinkedIn</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/TON_ID_ICI" method="POST">
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom" placeholder="votre nom" required/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="votre adresse email" required/>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" name="message" placeholder="Votre message..." required></textarea>
+          </div>
+          <div class="form-feedback" id="form-feedback"></div>
+          <button class="btn btn-primary" type="submit" id="form-submit">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 — Thomas Henry · Tous droits réservés</p>
+      <div class="rog-logo">PORTFOLIO</div>
+    </footer>
+  </div>
+
+  <!-- PAGE THERMOMÈTRE -->
+  <div id="page-projet-thermometre" class="page">
+    <div class="projet-page">
+      <div class="projet-hero">
+        <button class="back-btn" onclick="showPage('accueil')">Retour à l'accueil</button>
+        <div class="projet-hero-inner" style="display:flex; align-items:center; justify-content:space-between; gap:3rem; flex-wrap:wrap;">
+          <div style="flex:1; min-width:280px;">
+            <div class="projet-tag">// Électronique · 2024</div>
+            <div class="projet-titre">THERMO<span class="accent">MÈTRE</span><br>DE BAIN</div>
+            <p class="projet-description">Construction d'un thermomètre de bain pour bébé, conçu et réalisé en suivant rigoureusement les exigences du cahier des charges.</p>
+            <div class="projet-meta">
+              <div class="meta-item"><div class="meta-label">Statut</div><div class="meta-value">Terminé</div></div>
+              <div class="meta-item"><div class="meta-label">Durée</div><div class="meta-value">40 heures</div></div>
+              <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Électronique</div></div>
+              <div class="meta-item">
+                <div class="meta-label">Cahier des charges</div>
+                <a href="https://docs.google.com/document/d/1lyYfAgU4v1yBm1G-ZK_2Q2hxXNeRsF00/edit?usp=sharing&ouid=109633647887562039018&rtpof=true&sd=true" target="_blank" class="btn btn-outline" style="font-family:'Orbitron',monospace; font-size:0.85rem; font-weight:700; padding:0 0; background:none; border:none; color:var(--text); letter-spacing:0; clip-path:none; box-shadow:none; text-decoration:underline; text-underline-offset:3px; cursor:pointer; display:inline-block;">CDC</a>
+              </div>
+            </div>
+          </div>
+          <div style="flex-shrink:0; position:relative; z-index:2;">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAFBAQcDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9UKKKKACiiigAooooAKKKKACiiigAooooAKOlRXFxHBC0kjiONeWZugpgSFsHGKhnvre1GZpki/3jiuP1TxhLfSNDp5MUIHMzDk/Sua1TV9P0eEz6pqEUC/355ACfzNVYeh6I/irTU/5b5/3QTSR+LNNkbHn7fdlNeI3Xxt8GWTFY9Qe7x2tYXk/kKh/4Xz4OYAzXU9qD3uLWRB+op8oz6FttRgvBmGZJP8AdNTMxHb9K8V0LxVoviL95o2rwTv1HkSjI/DNdbp3jWfT5Fj1AGe26eco5H+NTYm6R39FRW9yl1CssR3xsMqw71LUgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAMlIWMkkADkk9K8x8UeJjrl89rA+2whbHB/1jDrn2rpfiT4hOi+H2WNts9y3lJ6gY5Ir4j/ae+O+tfDi3tPC2jaTNDca0iwQa6zfuYGY4Yt7gHNaxWgm+h6jrHxY1PxV4mn8J+AI4prm2OL/AFqYbre0z/CP7ze1dZ4f+EWj2rLda20viXVSN0l3qB3Lu/2U6KKy/g/4L0z4c+CdP0vTWE/yCSa7/iuZGALOT3yeld6l62MDpQ9BJl21srOwRUt7WGBV4CxxgAU+a3trhCssMcins6AiqEl8dvWmJeN/exU8wzl/Fnwb8MeIszQ2raPqI5jvtMbyZVPrxwfoa8+i+I2v/CPXrTQfH0iX+hXr+Rp/iZU2ruP3UnHRSfWvavtRrmPHnhfTfHnhnUNF1aFZ7G8jKOrdVPZgexHrVohnaeDvFX9j30VvLKG0+5ICNnOxj0x7GvVFYNjnORnivz4+A/xWMOual8J9Tnm1TWNBdo49SjUsjwD/AFZZugbHFfcPw71w674at3kbdPAxhk/Dv+VKS6lqR1FFK1JWQwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKRulLSN/WgZ458ar5v7c0q1Jwqxl+DzzXn2veG9I8W6cbLWLGHULZv4JlBx9PQ12Hx23Q+KtLlbpJAQPwNcnZsZpEj3hS5wC3SuhfCYSbubej2q2tpBaWceyCFQiar0CgYxVxbhgxUfMV67SDXmfx48Vat4L+DfiC+0VJBfwRY/dDLqpPzMK+L/2dfj74i1z4t6JYaXeajqX2i4C3KSKzpsz8xbPTFCjzILpbn6PC6HGT9acLpR0NQ6km975EvJ5IXpUenoJWRnB8vuTWdgLbXGV6EfWoblnRSGX5SPzr4z/bW+L3iLwj47tdKhuL6w0xoA9u9qCqyN3y3tXov7HPxO8TfET4W30/iZJXa0umhtbqUYMyenvitOWyuPmuesaH4P0Hwm93LpGmW9lNdytLPLGnzSMepJ614d8D9Qb7brNkT8vyzBfrwTXn9xJt3A/e611/wHjaTxFrsw+4sMaZ9TnNOSVhrc9uNJRRXMaBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFC4bvQAUUuPekoAKRulLRQM8g/aA0wyWOlagBnyZvLY+xFeU3EjrCrxnDqdysK+jPiVof9ueC9Tt1G6VY/Nj/wB5ea+dbc+faocZPfiumHvaGNS+5ctPFFtqVu0d7apNuUpIrAfN9Qeoqt4b8M+CvCd5Je6NoFrpt1IcvLBEqkk9eazZtMaKQsi9+lJ5rR/KY2zWygjn57dDsLzxKrQmOJNkZGCc81V07xQbeMwuokTPRq52NZJDluBSXFuzfcwDT9mhe1Zu+ItP8K+MrdIdc0qHUoYzuRbiNX2n2pkV9pHh3T47PSNOitbaEYiijUKi/QCsFGkX70ZIqe3t5JpFLpgDkClyjUy9DPLNE0kpy78/T0r2D4Fab9n8N3V8Vw13cEj/AHRwK8guI28nYoJkb5VA7k9K+k/CejroPh3T7EcGGJQw/wBo8n+dYVLI6ad27s26KKK5zQKKKKACk3D1o3D1oAWijNJuHrQAtFFFABRRRQAUUUUAFFIzBetcx4o8Vf2fI1lZhZLph8zZ4j/APr00rgbWo6zaaWpa4mEfoOpP4ViSeOo92IbWRx/ec7a5URtLIZp3aWU9WY5NTI4XkCrsO50B8cSd7HP/A6sW/jazZ1WdZLVm7sMrXNLMM9KefKl424oaVguegQ3UdzGrwusiH+JTkVPXmVu91pEnm2cpT1j6qa6vRPF0GolYLnFrc/3Sflb6VFgOioozwKM0hDZoxJE6N91hg/jXzTqGjNpev6jZEYWOdtv0JzX0NrOuWmj25eZxuwdsYPzN9K8mks11LUJ7yYbZJm3n29BW1PQiRyX9nMe2aibSxu+6K7CaztbdW3SqOe5qhNeafCeZVYegrpSl0RyvlW7OcFgBngUv2FK15NX01T979Kj/tzTP7/P0rT2dTszLnp9zMXTVb0JqddP8vnFaUOqabJjEq59+Kvx/Y5lAWVH+hrOUZx6GsZQlsyl4M0Uax4y02F+YoWM7D6dK+gdoyOO1eJaLdReHfEFtqH/ACzXKOB/dNeyWGpW+pQrNbSrKjAfdOSPY1yyTudkdtC4aSk3BqQyKBksAPUmsyhxOOtVb3ULewjMs8yRRjuxxXMa944SCR7XTALmdeDIfuof61zLwzX0xuL6Zp5evzdPwHaqUQOruPiBYDP2aGa6OfvKuBUH/CxFU/Pp0qj2YVgbooV4GPyqCS4VvT8qrQWp2Nr4+0q6kWOSSS1ZuMTLgfnXRwyRyRq0bB1PIYHIP415JNBHMpDKDml0vWL7wvcB7djPZ5+e2Y5GP9n0NKwX6Hr9FUNF1i21ixS5t33Iw5GeVPoavA5qAFooopAFFFFAGP4p1hdC0ua4P38bIx6seleeWMbybp5dumRusR3KwHqjDlT+tdJ8TL42OlWdkDhpXMjD/AHR0qhaSLFGsS9EGB7CrXQzlZMiPbzn+VcxqWgRapO14kU0F0f8AlrBJsY+5HQn3Iqp4l8YahpLy28WlLKynasrybQfXgVxt34z1i9kObqSHJ4ESbQPzrsp0JSs3oZSm4WS1O08P+BNT1e4bfbPbIOsk/wAq4+vSvb/C/wAHtP0W0Vb2GG8u5lzK0qhsf7ue9eQ+DtV1NrXfJJJcgHJaRyxNd1p+u30Lrh3IqMVTVJ8sdx4OrOquaWx7ZZ6PZ6auyztYbZe4iQKTVlRjpXnVj4u1N4lDMPzrp9K8RXEyqXlOfxrz1KN9D00pdjqJ42kjZFleHd1ZMZFcBqvwR0XVLhpopJbFj1jhxt/WuuOobhkk/nTH1ARnJ4q4pwZKqOL0PIr74FeRDJ9lv2kY8BZo8cfWuXvvhb4i0d2eOJb2E/xwPlh9R1r3w64rcHIqSOaK46kY+hFdEatTqc31WnLc+ar3w/rGn5MlhcqByWCFh+YFSaL4f17UyrWNlI6N0nxhfzr6Ckt43HKr+VRLZQqTshUcdOK1+sTjujJ4GDPm3Wvh3rMqbH02RG6sRIpP6c18wftN+H9W0iT+y9Rtprb96I4fMVhvz0we/4V+hd9pbMOE3+4OK8H/aE8B2+v8Ah+UX9rHLgB4mZRkZ9z+FejhMbOfutHlYnBxprmufmy2i3elapJBqFnPbzQPs8uVNjc+x6iu+0DVBMioG6V7n4h+E8V9b3Frd2MbRiNt7lBkN6Gu6+Efwa0GHSY7q5sLWe4KjErxAtj3PrXt1sUpx1R5EaHJLQ8i8P6VcTqm1M7uBxX1P8Ak2Xhq8UZxFdsPbkA07VfDem6FaTG1soLfA/5ZoBWX8GdT+xW+oRFsG4lU/XjGKmtBThG5pSnyy0PrePp9KsRt8lce1VC6qM0i3QB6n8qxLOjnkZAOcGnRSqRmsJtVijB3OB+NV4tbt2bHnpn60PYaTO1FxuGBxTj84615rc+NtNs3xLdwrjg/OKsWvj2zuCFFwme+ZF5qbiR3fmHdnOabu461ysfjTTW5+0oP+Bj/Grb+ItPA5uk/76FAfI6RWBHBzUoIx1rivDeqarqOtXKwWH2rTYFHmT+YBs/D1ru1GF96YXEopjkqMjFVnuQc9PzqJy5VdlRjd2Rz3jPxEdMRLSAk3U7YUDoB3NcXFqNzHIyzysqjqoOK0/ES6hfX/wBpkh8oE7U9h1FYWoOFjIJFelSpxUbvU4JzlzWQpv5xgCYge5q5b6pIAN0zfnWHuVupqeGQLzzXQr3OaxvJrUmcLMx9c0J4gnijx9okH/Aqw1BfpzVrS9AvdYnKWkWQvBkbhRUunFXuOzexYluBdMGdix9WqW2wrd+KfB4G1KMZN1bg/7oq5F4C1KYZaeAKO3NcE61OO8kdEKUnsjMnlGT9a5LxNK8bKwXI7+9dtfeCJoI2kaVMLyetcRrlwkWY5UGVOCprgxFejNJRdzsow5XqQ2OpXZlHkytCx7xMVJ/Ku38NeKJrT91NixuOhEjYzXltreaomqxW1hPMZpThIlJy2fQCvZtP8AhBq9/ArtOsFx5YaSMc4bGcDPp71wVqMKi17nbSqTi7I7K1vBdQB1bOf4gODUsRRsH1ria9T1WzivJrKzubtY7oCNoIGDYb1BHrWinh3U44l23sMrJjCPED09c1xSodDtVZPQ6W5uN+oQlMDJUhQfm5HSuV8XXWraN4u0mK3kaG1mdg0LHAJ2nrV9bbVbe9t4ppoQ+7DybcKo/wDrVJ46WefxVopDGCCFj8zMCoJB5B6571lTo8tWF+4SqXi35HpXwMv9TvNIujfXUl0EkAjaViwzjmvVK8f+Cs/nwakW/vL/Kt6vYq55FRUUUUAFB4oooA4H4owF/CskiDLRSK2B6ZxXnelFvMT617Dq9j9v0u4t8Z3oQPrXk1lAdLkaF+o70n0Bmjt3Niuc0yTBGDXO+I7pYbSVi2Dg4B6moq1FTg5MuEXOSijqGlW3jZz0UZr5n/aJ+JFzJY+H/CYufs3meJGluo/4XEIG0H69a7T4kfGfQvCqpaw3HnXYXY8dqysF/Gr/hz4P8ACWvzeJPHHxC0v/hJNTnVrm0huVykKR/dG0emf0pxSjoRLXQ7Gfx5rPhqS5GjaxfaXczD9+sFwyrn3FcFqPjnxfJNun8TakW7E3LZrl/D37J/g+XxrrFvdQal/wAI/Gyzaennoyo4GV7cjcK7+8+DFna6W8Vprd1DLg7N0SFV/GqJsTWfi3WpYV8/V7uRl6s054rQ8Z+DLfV/A1pqGqRzXt3fTxtbXE7lpEReTt/rXnfhz4e3bXL2sWq3cFuJcSE5yx71698W7LU/DvgHwlpF5dG5bSbJkZiuCW4yTSaA9V+AU0kfw0hVhhVaRVPqOO9euR5HpXjHwGuIz4Dg2EcGQ/nr/OvXlz3HFeLiP4jO6n8KFzRSZpayCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAMbxr4gt/Cfha+1W5/1cEfyDu7nhQPqa+O/h3pMviLxtqmq3W6S5aWadpG6k5r2v9rrxodB8G6boEDlbjVZsy47QoRn8+K8w+EFlNHHJJHJIhM21mVsZGetawfusy6k3xX8R6he6kdKS48mxt8A20b7d+Op+tefRB5N26SVmPVi5rc8eaWF1mZoWB8w7mYf3q5jT5VZMEc56d63jFoym09DHmubm3lJ8+UhuT85qCTUrp2HmTSP8AV2NdxrumQSadtRAJFGNw5JqDS9EtjFl4lb6iu6Fjmc0Yujyq8Kkk9Kp3siRLzXRPpNvGjFEVSO2K5bUVPm4qoQv1E5WR0nhPxjqvgbVRfaTcy2u/hwhwH+oq/4t+Nmv+LI4zdyrGigKqRDaABXCRkqeTxSNJkk459aozdxGuJSSTIR+NVnZifmZj/wI1I65PJqHYM85ppIltsaFz37VoaXod9q0xS2gdkHLMBwKitomkuFAGdxr0jRI/sFuGwFaRQBjqB61nUcYqyNIxbd2R2PgqSNQ00gJ9BXQWmjW9qmFXJ96tqMdO1LvWuCU5S3OuMVHYqvotkzFngBz261Wl0GwKkCAD6E1q596M4HNS5SXUuMY9jlbjw3Yfd8lc5z0rPuPC9ooxsrsWw4+8M+mRWdqqw2lqzyTqoAzgkV14XEzU1CW5FSnBxbR5jqXhiydiWjGazX8LWgJxGBXYakyTeYQpIBOCBWAZCccnFe3GqmrM4JU3F6D9M0OxsGLCEEjuelcv4t8O2t0yTxoPlYEe1dJBIVyQT1rS06BJbZ43GVYf0rmxNKFeDi0b0Kso1LxO38HXAuNHtWznMYGfXHFdArHNcZ4G3W9s9oedrEAexxXaLwc18lKPLJo+ii7pMcKKQUtSUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/9k="
+              alt="Thermomètre de bain tortue"
+              style="width:220px; height:auto; display:block; border:2px solid var(--rouge);
+                     clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+                     box-shadow:0 0 30px var(--rouge-glow);"/>
+          </div>
+        </div>
+      </div>
+      <div class="projet-body">
+        <div>
+          <div class="projet-section-title">// Objectif</div>
+          <div class="projet-section-h">Description du projet</div>
+          <p class="projet-text">Le but de ce projet est de construire un thermomètre de bain pour bébé. Pour cela nous avons procédé en plusieurs étapes :</p>
+          <br>
+          <p class="projet-text">1° Conception préliminaire</p>
+          <p class="projet-text">2° Conception détaillée</p>
+          <p class="projet-text">3° Fabrication prototype</p>
+          <p class="projet-text">4° Vérification des exigences</p>
+        </div>
+        <div>
+          <div class="projet-section-title">// Stack technique</div>
+          <div class="projet-section-h">Technologies utilisées</div>
+          <div class="tech-list">
+            <span class="tech-badge">À compléter</span>
+            <span class="tech-badge">À compléter</span>
+            <span class="tech-badge">À compléter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer><p>© 2025 — Thomas Henry · Tous droits réservés</p><div class="rog-logo">PORTFOLIO</div></footer>
+  </div>
+
+  <!-- PAGE KART -->
+  <div id="page-projet-kart" class="page">
+    <div class="projet-page">
+      <div class="projet-hero">
+        <button class="back-btn" onclick="showPage('accueil')">Retour à l'accueil</button>
+        <div class="projet-tag">// Mécatronique · 2024</div>
+        <div class="projet-titre">KART<br><span class="accent">ÉLECTRIQUE</span></div>
+        <p class="projet-description">Réalisation d'un kart électrique avec sa télécommande, en respectant les exigences du cahier des charges.</p>
+        <div class="projet-meta">
+          <div class="meta-item"><div class="meta-label">Statut</div><div class="meta-value">Terminé</div></div>
+          <div class="meta-item"><div class="meta-label">Durée</div><div class="meta-value">À compléter</div></div>
+          <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Mécatronique</div></div>
+        </div>
+      </div>
+      <div class="projet-body">
+        <div>
+          <div class="projet-section-title">// Objectif</div>
+          <div class="projet-section-h">Description du projet</div>
+          <p class="projet-text">Le but de ce projet est de réaliser un kart électrique avec sa télécommande. Décrivez ici les détails.</p>
+        </div>
+        <div>
+          <div class="projet-section-title">// Stack technique</div>
+          <div class="projet-section-h">Technologies utilisées</div>
+          <div class="tech-list">
+            <span class="tech-badge">À compléter</span>
+            <span class="tech-badge">À compléter</span>
+            <span class="tech-badge">À compléter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer><p>© 2025 — Thomas Henry · Tous droits réservés</p><div class="rog-logo">PORTFOLIO</div></footer>
+  </div>
+
+  <!-- PAGE AUTONOME -->
+  <div id="page-projet-autonome" class="page">
+    <div class="projet-page">
+      <div class="projet-hero">
+        <button class="back-btn" onclick="showPage('accueil')">Retour à l'accueil</button>
+        <div class="projet-tag">// Robotique · 2024</div>
+        <div class="projet-titre">PROJET<br><span class="accent">AUTONOME</span></div>
+        <p class="projet-description">Description de votre projet. Présentez ici le contexte, les enjeux et les objectifs.</p>
+        <div class="projet-meta">
+          <div class="meta-item"><div class="meta-label">Statut</div><div class="meta-value">À compléter</div></div>
+          <div class="meta-item"><div class="meta-label">Durée</div><div class="meta-value">À compléter</div></div>
+          <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Robotique</div></div>
+        </div>
+      </div>
+      <div class="projet-body">
+        <div>
+          <div class="projet-section-title">// Objectif</div>
+          <div class="projet-section-h">Description du projet</div>
+          <p class="projet-text">Décrivez ici les détails du projet : contexte, problème à résoudre, contraintes techniques...</p>
+        </div>
+        <div>
+          <div class="projet-section-title">// Stack technique</div>
+          <div class="projet-section-h">Technologies utilisées</div>
+          <div class="tech-list">
+            <span class="tech-badge">À compléter</span>
+            <span class="tech-badge">À compléter</span>
+            <span class="tech-badge">À compléter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer><p>© 2025 — Thomas Henry · Tous droits réservés</p><div class="rog-logo">PORTFOLIO</div></footer>
+  </div>
+
+  <script>
+    function showPage(pageId, scrollTo) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (scrollTo) {
+          setTimeout(() => {
+            const el = document.getElementById(scrollTo);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        }
+      }
+      // Fermer le menu mobile si ouvert
+      const menu = document.getElementById('nav-menu');
+      const hamburger = document.getElementById('hamburger');
+      menu.classList.remove('open');
+      hamburger.classList.remove('open');
+    }
+
+    function navTo(pageId, scrollTo) {
+      showPage(pageId, scrollTo);
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById('nav-menu');
+      const hamburger = document.getElementById('hamburger');
+      menu.classList.toggle('open');
+      hamburger.classList.toggle('open');
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('btn-dark').classList.toggle('active', !isDark);
+      document.getElementById('btn-light').classList.toggle('active', isDark);
+      localStorage.setItem('portfolio-theme', isDark ? 'light' : 'dark');
+    }
+
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved && saved !== 'dark') {
+      document.body.setAttribute('data-theme', saved);
+      document.getElementById('btn-dark').classList.remove('active');
+      document.getElementById('btn-light').classList.add('active');
+    }
+
+    // Animation des barres de compétences au scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.classList.add('animated');
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const skillsList = document.getElementById('skills-list');
+    if (skillsList) observer.observe(skillsList);
+
+    // Feedback formulaire de contact
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('form-submit');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi en cours...';
+        feedback.className = 'form-feedback';
+        feedback.classList.remove('visible');
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            feedback.textContent = '✓ Message envoyé avec succès !';
+            feedback.className = 'form-feedback success visible';
+            form.reset();
+          } else {
+            throw new Error();
+          }
+        } catch {
+          feedback.textContent = '✗ Erreur lors de l\'envoi. Réessayez ou contactez par email.';
+          feedback.className = 'form-feedback error visible';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Envoyer le message';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
