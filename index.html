@@ -29,6 +29,8 @@
       --toggle-bg:  #2a2a2a;
       --toggle-icon:#f0f0f0;
       --scanline:   rgba(0,0,0,0.04);
+      --tool-bg:    #161616;
+      --tool-hover: #1e1e1e;
     }
     [data-theme="light"] {
       --bg:         #ffffff;
@@ -48,6 +50,8 @@
       --toggle-bg:  #efefef;
       --toggle-icon:#111111;
       --scanline:   rgba(0,0,0,0.012);
+      --tool-bg:    #f5f5f5;
+      --tool-hover: #efefef;
     }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     html { scroll-behavior: smooth; }
@@ -56,7 +60,7 @@
       color: var(--text);
       font-family: 'Rajdhani', sans-serif;
       overflow-x: hidden;
-      cursor: crosshair;
+      cursor: default;
       transition: background 0.3s, color 0.3s;
     }
     body::before {
@@ -147,27 +151,6 @@
       color: #fff;
       box-shadow: 0 0 10px var(--rouge-glow);
     }
-
-    /* ── Hamburger mobile ── */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 24px; height: 2px;
-      background: var(--text);
-      transition: all 0.3s;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
     .page { display: none; }
     .page.active { display: block; }
     @keyframes fadeIn {
@@ -310,20 +293,151 @@
     .card-cta { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--rouge-vif); letter-spacing:2px; text-transform:uppercase; display:flex; align-items:center; gap:0.4rem; margin-top:0.4rem; transition:gap 0.2s; }
     .card:hover .card-cta { gap: 0.8rem; }
     .card-cta::after { content: '→'; }
-    #competences-section { background: var(--bg); }
-    .skills-list { display:flex; flex-direction:column; gap:1.2rem; max-width:600px; }
+
+    /* ── Frise chronologique ── */
+    #parcours-section { background: var(--bg); }
+    .timeline-outer {
+      overflow-x: auto; overflow-y: visible; cursor: grab; user-select: none; padding-bottom: 2rem;
+      scrollbar-width: thin; scrollbar-color: var(--rouge) var(--border);
+    }
+    .timeline-outer:active { cursor: grabbing; }
+    .timeline-outer::-webkit-scrollbar { height: 4px; }
+    .timeline-outer::-webkit-scrollbar-track { background: var(--border); }
+    .timeline-outer::-webkit-scrollbar-thumb { background: var(--rouge); }
+    .timeline-track {
+      display: flex; align-items: flex-start; position: relative;
+      min-width: max-content; padding: 4rem 4rem 1rem; gap: 0;
+    }
+    .timeline-track::before {
+      content: ''; position: absolute;
+      top: calc(4rem + 8px); left: 4rem; right: 4rem; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rouge) 5%, var(--rouge) 95%, transparent);
+    }
+    .tl-item { display: flex; flex-direction: column; align-items: center; width: 220px; flex-shrink: 0; position: relative; }
+    .tl-dot {
+      width: 18px; height: 18px; border: 2px solid var(--rouge-vif); background: var(--bg);
+      transform: rotate(45deg); flex-shrink: 0; position: relative; z-index: 2;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .tl-item:hover .tl-dot { background: var(--rouge-vif); box-shadow: 0 0 16px var(--rouge-glow); }
+    .tl-content { margin-top: 1.8rem; text-align: center; padding: 0 1rem; }
+    .tl-date { font-family:'Orbitron',monospace; font-size:0.75rem; font-weight:700; color:var(--rouge-vif); letter-spacing:3px; margin-bottom:0.6rem; }
+    .tl-title { font-family:'Orbitron',monospace; font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--text); margin-bottom:0.5rem; line-height:1.3; }
+    .tl-desc { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--text-muted); line-height:1.6; letter-spacing:0.5px; }
+    .tl-badge {
+      display: inline-block; margin-top: 0.6rem;
+      font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:2px; text-transform:uppercase;
+      padding: 0.25rem 0.6rem; border: 1px solid var(--rouge); color: var(--rouge-vif);
+      background: rgba(204,0,0,0.06);
+      clip-path: polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%);
+    }
+    .tl-badge.current { background: rgba(204,0,0,0.15); border-color: var(--rouge-vif); animation: pulse-badge 2s infinite; }
+    @keyframes pulse-badge {
+      0%,100% { box-shadow: 0 0 0 0 rgba(204,0,0,0.3); }
+      50%      { box-shadow: 0 0 8px 3px rgba(204,0,0,0.15); }
+    }
+    .timeline-hint { font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--text-muted); letter-spacing:2px; display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem; }
+    .timeline-hint::after { content: '→→'; color: var(--rouge-vif); }
+
+    /* ── Compétences — layout 2 colonnes ── */
+    .competences-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Barres (gauche) */
+    .skills-list { display:flex; flex-direction:column; gap:1.2rem; }
     .skill-item { display:flex; flex-direction:column; gap:0.4rem; }
     .skill-header { display:flex; justify-content:space-between; font-family:'Share Tech Mono',monospace; font-size:0.8rem; letter-spacing:2px; color:var(--text-muted); }
     .skill-pct { color: var(--rouge-vif); }
     .skill-bar { height:4px; background:var(--border); }
-    .skill-fill {
-      height:100%;
-      background:linear-gradient(90deg,var(--rouge),var(--rouge-vif));
-      transform:scaleX(0);
-      transform-origin:left;
-      transition: transform 1.4s cubic-bezier(0.4,0,0.2,1);
+    .skill-fill { height:100%; background:linear-gradient(90deg,var(--rouge),var(--rouge-vif)); animation:grow 1.4s ease-out forwards; transform-origin:left; transform:scaleX(0); }
+    @keyframes grow { to { transform: scaleX(1); } }
+
+    /* Grille outils (droite) */
+    .tools-panel {}
+    .tools-panel-title {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rouge-vif);
+      margin-bottom: 1rem;
     }
-    .skill-fill.animated { transform: scaleX(1); }
+    .tools-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+    }
+    .filter-btn {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+    }
+    .filter-btn:hover { border-color: var(--rouge); color: var(--text); }
+    .filter-btn.active {
+      background: var(--rouge);
+      border-color: var(--rouge);
+      color: #fff;
+      box-shadow: 0 0 10px var(--rouge-glow);
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+    .tool-card {
+      background: var(--tool-bg);
+      border: 1px solid var(--border);
+      padding: 0.9rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: default;
+      transition: all 0.25s;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+    }
+    .tool-card:hover {
+      border-color: var(--rouge);
+      background: var(--tool-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px var(--rouge-glow);
+    }
+    .tool-card[data-hidden="true"] { display: none; }
+    .tool-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .tool-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .tool-cat {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rouge-vif);
+    }
+
+    /* Contact */
     #contact-section { background: var(--bg-2); border-top: 1px solid var(--border); }
     .contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
     .contact-info p { color:var(--text-muted); line-height:1.8; margin-bottom:2rem; }
@@ -342,31 +456,14 @@
     .form-group input:focus, .form-group textarea:focus { border-color: var(--rouge); box-shadow: 0 0 12px var(--rouge-glow); }
     .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-muted); opacity: 0.6; }
 
-    /* ── Feedback formulaire ── */
-    .form-feedback {
-      font-family:'Share Tech Mono',monospace;
-      font-size:0.8rem;
-      letter-spacing:2px;
-      padding: 0.7rem 1rem;
-      border-left: 2px solid var(--rouge-vif);
-      display: none;
-    }
-    .form-feedback.success { color: #00e676; border-color: #00e676; background: rgba(0,230,118,0.06); }
-    .form-feedback.error   { color: var(--rouge-vif); background: rgba(204,0,0,0.06); }
-    .form-feedback.visible { display: block; }
-
+    /* Pages projets */
     .projet-page { min-height:100vh; padding-top:64px; }
     .projet-hero { position:relative; padding:5rem 8rem 4rem; background:var(--bg-2); border-bottom:1px solid var(--rouge); overflow:hidden; }
     .projet-hero::before {
       content:''; position:absolute; inset:0;
       background:repeating-linear-gradient(-45deg,transparent,transparent 20px,rgba(204,0,0,0.02) 20px,rgba(204,0,0,0.02) 21px);
     }
-    .back-btn {
-      font-family:'Share Tech Mono',monospace; font-size:0.75rem; letter-spacing:3px;
-      text-transform:uppercase; color:var(--text-muted); background:none; border:none;
-      cursor:pointer; display:flex; align-items:center; gap:0.5rem; margin-bottom:2rem;
-      transition:color 0.2s; padding:0;
-    }
+    .back-btn { font-family:'Share Tech Mono',monospace; font-size:0.75rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); background:none; border:none; cursor:pointer; display:flex; align-items:center; gap:0.5rem; margin-bottom:2rem; transition:color 0.2s; padding:0; }
     .back-btn:hover { color: var(--rouge-vif); }
     .back-btn::before { content:'←'; font-size:1rem; }
     .projet-tag { font-family:'Share Tech Mono',monospace; font-size:0.72rem; color:var(--rouge-vif); letter-spacing:4px; text-transform:uppercase; margin-bottom:1rem; }
@@ -388,35 +485,18 @@
     footer .rog-logo { font-family:'Orbitron',monospace; font-size:0.8rem; color:var(--rouge-vif); letter-spacing:4px; }
 
     @media (max-width: 900px) {
-      section, footer, .projet-hero, .projet-body { padding-left:1.5rem; padding-right:1.5rem; }
-      #hero { padding: 6rem 1.5rem 4rem; }
+      section, nav, footer, .projet-hero, .projet-body { padding-left:2rem; padding-right:2rem; }
+      #hero { padding:6rem 2rem 4rem; }
       .stats-bar { grid-template-columns:1fr 1fr; }
       .contact-inner, .projet-body { grid-template-columns:1fr; }
       .hero-deco { display:none; }
       #hero::after { display:none; }
-
-      nav { padding: 0 1.2rem; }
-      nav ul {
-        display: none;
-        position: fixed;
-        top: 64px; left: 0; right: 0;
-        background: var(--nav-bg);
-        border-bottom: 1px solid var(--rouge);
-        flex-direction: column;
-        gap: 0;
-        padding: 0.5rem 0;
-        backdrop-filter: blur(8px);
-      }
-      nav ul.open { display: flex; }
-      nav ul li a {
-        display: block;
-        padding: 0.9rem 1.5rem;
-        font-size: 1rem;
-      }
-      .hamburger { display: flex; }
-
+      nav ul { gap: 1.2rem; }
+      nav { padding: 0 1rem; }
       .projet-hero-inner { flex-direction: column !important; }
       .projet-hero-inner img { width: 160px !important; margin: 0 auto; }
+      .competences-layout { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
@@ -428,20 +508,16 @@
     <div class="nav-left">
       <span class="nav-logo" onclick="showPage('accueil')">PORT<span>FOLIO</span></span>
     </div>
-    <ul id="nav-menu">
-      <li><a onclick="navTo('accueil')">Accueil</a></li>
-      <li><a onclick="navTo('accueil', 'projets-section')">Projets</a></li>
-      <li><a onclick="navTo('accueil', 'competences-section')">Compétences</a></li>
-      <li><a onclick="navTo('accueil', 'contact-section')">Contact</a></li>
+    <ul>
+      <li><a onclick="showPage('accueil')">Accueil</a></li>
+      <li><a onclick="showPage('accueil', 'projets-section')">Projets</a></li>
+      <li><a onclick="showPage('accueil', 'parcours-section')">Parcours</a></li>
+      <li><a onclick="showPage('accueil', 'competences-section')">Compétences</a></li>
+      <li><a onclick="showPage('accueil', 'contact-section')">Contact</a></li>
     </ul>
-    <div style="display:flex;align-items:center;gap:0.8rem;">
-      <div class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">
-        <button class="theme-toggle-btn active" id="btn-dark" title="Thème sombre">🌙</button>
-        <button class="theme-toggle-btn" id="btn-light" title="Thème clair">☀️</button>
-      </div>
-      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+    <div class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">
+      <button class="theme-toggle-btn active" id="btn-dark" title="Thème sombre">🌙</button>
+      <button class="theme-toggle-btn" id="btn-light" title="Thème clair">☀️</button>
     </div>
   </nav>
 
@@ -450,7 +526,7 @@
     <section id="hero">
       <div class="hero-content">
         <div class="hero-tag">Portfolio · 2025</div>
-        <h1>HENRY<br><span class="accent">THOMAS</span></h1>
+        <h1>Thomas<br><span class="accent">HENRY</span></h1>
         <p class="hero-sub">
           Etudiant en GEII<br>
           j'ai différentes passions comme lire, coder.<br>
@@ -502,30 +578,150 @@
       </div>
     </section>
 
+    <section id="parcours-section">
+      <div class="section-title">// Formation</div>
+      <h2>Mon Parcours</h2>
+      <div class="timeline-hint">Faites défiler</div>
+      <div class="timeline-outer" id="timeline-outer">
+        <div class="timeline-track">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-date">2022 — 2025</div>
+              <div class="tl-title">Lycée Général</div>
+              <div class="tl-desc">Formation générale<br>avec spécialités<br>scientifiques.</div>
+              <span class="tl-badge">Bac Général</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-date">2025 — 2026</div>
+              <div class="tl-title">1ère Année<br>GEII</div>
+              <div class="tl-desc">Génie Électrique<br>et Informatique<br>Industrielle.</div>
+              <span class="tl-badge current">En cours</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-date">2026 — 2027</div>
+              <div class="tl-title">2ème Année<br>GEII</div>
+              <div class="tl-desc">Approfondissement<br>électronique &amp;<br>automatisme.</div>
+              <span class="tl-badge">À venir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ COMPÉTENCES ══════════ -->
     <section id="competences-section">
       <div class="section-title">// Compétences</div>
       <h2>Mes Compétences</h2>
-      <div class="skills-list" id="skills-list">
-        <div class="skill-item">
-          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+
+      <div class="competences-layout">
+
+        <!-- Colonne gauche : barres de progression -->
+        <div class="skills-list">
+          <div class="skill-item">
+            <div class="skill-header"><span>Concevoir</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Vérifier</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Maintenir</span><span class="skill-pct">70%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>À remplacer</span><span class="skill-pct">65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>À remplacer</span><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
         </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">80%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+
+        <!-- Colonne droite : grille d'outils avec filtres -->
+        <div class="tools-panel">
+          <div class="tools-panel-title">// Outils &amp; Logiciels</div>
+
+          <div class="tools-filters">
+            <button class="filter-btn active" data-filter="tous" onclick="filterTools(this)">Tous</button>
+            <button class="filter-btn" data-filter="electronique" onclick="filterTools(this)">Électronique</button>
+            <button class="filter-btn" data-filter="automatisme" onclick="filterTools(this)">Automatisme</button>
+            <button class="filter-btn" data-filter="informatique" onclick="filterTools(this)">Informatique</button>
+            <button class="filter-btn" data-filter="bureautique" onclick="filterTools(this)">Bureautique</button>
+          </div>
+
+          <div class="tools-grid" id="tools-grid">
+            <div class="tool-card" data-cat="electronique">
+              <div class="tool-icon">🔌</div>
+              <div class="tool-name">Proteus</div>
+              <div class="tool-cat">Électronique</div>
+            </div>
+            <div class="tool-card" data-cat="automatisme">
+              <div class="tool-icon">⚙️</div>
+              <div class="tool-name">TIA Portal</div>
+              <div class="tool-cat">Automatisme</div>
+            </div>
+            <div class="tool-card" data-cat="informatique">
+              <div class="tool-icon">💻</div>
+              <div class="tool-name">STM32 CubeMX</div>
+              <div class="tool-cat">Informatique</div>
+            </div>
+            <div class="tool-card" data-cat="informatique">
+              <div class="tool-icon">🤖</div>
+              <div class="tool-name">Arduino</div>
+              <div class="tool-cat">Informatique</div>
+            </div>
+            <div class="tool-card" data-cat="bureautique">
+              <div class="tool-icon">📊</div>
+              <div class="tool-name">Excel</div>
+              <div class="tool-cat">Bureautique</div>
+            </div>
+            <div class="tool-card" data-cat="bureautique">
+              <div class="tool-icon">📄</div>
+              <div class="tool-name">Google Docs</div>
+              <div class="tool-cat">Bureautique</div>
+            </div>
+            <div class="tool-card" data-cat="bureautique">
+              <div class="tool-icon">🎨</div>
+              <div class="tool-name">Canva</div>
+              <div class="tool-cat">Bureautique</div>
+            </div>
+            <div class="tool-card" data-cat="bureautique">
+              <div class="tool-icon">☁️</div>
+              <div class="tool-name">Google Drive</div>
+              <div class="tool-cat">Bureautique</div>
+            </div>
+            <div class="tool-card" data-cat="electronique">
+              <div class="tool-icon">🔬</div>
+              <div class="tool-name">ISIS</div>
+              <div class="tool-cat">Électronique</div>
+            </div>
+            <div class="tool-card" data-cat="electronique">
+              <div class="tool-icon">🛠️</div>
+              <div class="tool-name">ARES</div>
+              <div class="tool-cat">Électronique</div>
+            </div>
+            <div class="tool-card" data-cat="automatisme">
+              <div class="tool-icon">⚡</div>
+              <div class="tool-name">WinRelais</div>
+              <div class="tool-cat">Automatisme</div>
+            </div>
+            <div class="tool-card" data-cat="informatique">
+              <div class="tool-icon">💡</div>
+              <div class="tool-name">VS Code</div>
+              <div class="tool-cat">Informatique</div>
+            </div>
+          </div>
         </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">70%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">65%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>À remplacer</span><span class="skill-pct">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
-        </div>
+
       </div>
     </section>
 
@@ -541,7 +737,7 @@
             <a class="contact-link" href="https://linkedin.com/in/votre-profil" target="_blank"><span></span>LinkedIn</a>
           </div>
         </div>
-        <form class="contact-form" id="contact-form" action="https://formspree.io/f/TON_ID_ICI" method="POST">
+        <form class="contact-form" action="https://formspree.io/f/TON_ID_ICI" method="POST">
           <div class="form-group">
             <label>Nom</label>
             <input type="text" name="nom" placeholder="votre nom" required/>
@@ -554,8 +750,7 @@
             <label>Message</label>
             <textarea rows="4" name="message" placeholder="Votre message..." required></textarea>
           </div>
-          <div class="form-feedback" id="form-feedback"></div>
-          <button class="btn btn-primary" type="submit" id="form-submit">Envoyer le message</button>
+          <button class="btn btn-primary" type="submit">Envoyer le message</button>
         </form>
       </div>
     </section>
@@ -570,11 +765,11 @@
   <div id="page-projet-thermometre" class="page">
     <div class="projet-page">
       <div class="projet-hero">
-        <button class="back-btn" onclick="showPage('accueil')">Retour à l'accueil</button>
+        <button class="back-btn" onclick="showPage('accueil', 'projets-section')">Retour aux projets</button>
         <div class="projet-hero-inner" style="display:flex; align-items:center; justify-content:space-between; gap:3rem; flex-wrap:wrap;">
           <div style="flex:1; min-width:280px;">
             <div class="projet-tag">// Électronique · 2024</div>
-            <div class="projet-titre">THERMO<span class="accent">MÈTRE</span><br>DE BAIN</div>
+            <div class="projet-titre"><span class="accent">THERMOMÈTRE</span><br>DE BAIN</div>
             <p class="projet-description">Construction d'un thermomètre de bain pour bébé, conçu et réalisé en suivant rigoureusement les exigences du cahier des charges.</p>
             <div class="projet-meta">
               <div class="meta-item"><div class="meta-label">Statut</div><div class="meta-value">Terminé</div></div>
@@ -587,7 +782,7 @@
             </div>
           </div>
           <div style="flex-shrink:0; position:relative; z-index:2;">
-            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAFBAQcDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9UKKKKACiiigAooooAKKKKACiiigAooooAKOlRXFxHBC0kjiONeWZugpgSFsHGKhnvre1GZpki/3jiuP1TxhLfSNDp5MUIHMzDk/Sua1TV9P0eEz6pqEUC/355ACfzNVYeh6I/irTU/5b5/3QTSR+LNNkbHn7fdlNeI3Xxt8GWTFY9Qe7x2tYXk/kKh/4Xz4OYAzXU9qD3uLWRB+op8oz6FttRgvBmGZJP8AdNTMxHb9K8V0LxVoviL95o2rwTv1HkSjI/DNdbp3jWfT5Fj1AGe26eco5H+NTYm6R39FRW9yl1CssR3xsMqw71LUgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAMlIWMkkADkk9K8x8UeJjrl89rA+2whbHB/1jDrn2rpfiT4hOi+H2WNts9y3lJ6gY5Ir4j/ae+O+tfDi3tPC2jaTNDca0iwQa6zfuYGY4Yt7gHNaxWgm+h6jrHxY1PxV4mn8J+AI4prm2OL/AFqYbre0z/CP7ze1dZ4f+EWj2rLda20viXVSN0l3qB3Lu/2U6KKy/g/4L0z4c+CdP0vTWE/yCSa7/iuZGALOT3yeld6l62MDpQ9BJl21srOwRUt7WGBV4CxxgAU+a3trhCssMcins6AiqEl8dvWmJeN/exU8wzl/Fnwb8MeIszQ2raPqI5jvtMbyZVPrxwfoa8+i+I2v/CPXrTQfH0iX+hXr+Rp/iZU2ruP3UnHRSfWvavtRrmPHnhfTfHnhnUNF1aFZ7G8jKOrdVPZgexHrVohnaeDvFX9j30VvLKG0+5ICNnOxj0x7GvVFYNjnORnivz4+A/xWMOual8J9Tnm1TWNBdo49SjUsjwD/AFZZugbHFfcPw71w674at3kbdPAxhk/Dv+VKS6lqR1FFK1JWQwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKRulLSN/WgZ458ar5v7c0q1Jwqxl+DzzXn2veG9I8W6cbLWLGHULZv4JlBx9PQ12Hx23Q+KtLlbpJAQPwNcnZsZpEj3hS5wC3SuhfCYSbubej2q2tpBaWceyCFQiar0CgYxVxbhgxUfMV67SDXmfx48Vat4L+DfiC+0VJBfwRY/dDLqpPzMK+L/2dfj74i1z4t6JYaXeajqX2i4C3KSKzpsz8xbPTFCjzILpbn6PC6HGT9acLpR0NQ6km975EvJ5IXpUenoJWRnB8vuTWdgLbXGV6EfWoblnRSGX5SPzr4z/bW+L3iLwj47tdKhuL6w0xoA9u9qCqyN3y3tXov7HPxO8TfET4W30/iZJXa0umhtbqUYMyenvitOWyuPmuesaH4P0Hwm93LpGmW9lNdytLPLGnzSMepJ614d8D9Qb7brNkT8vyzBfrwTXn9xJt3A/e611/wHjaTxFrsw+4sMaZ9TnNOSVhrc9uNJRRXMaBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFC4bvQAUUuPekoAKRulLRQM8g/aA0wyWOlagBnyZvLY+xFeU3EjrCrxnDqdysK+jPiVof9ueC9Tt1G6VY/Nj/wB5ea+dbc+faocZPfiumHvaGNS+5ctPFFtqVu0d7apNuUpIrAfN9Qeoqt4b8M+CvCd5Je6NoFrpt1IcvLBEqkk9eazZtMaKQsi9+lJ5rR/KY2zWygjn57dDsLzxKrQmOJNkZGCc81V07xQbeMwuokTPRq52NZJDluBSXFuzfcwDT9mhe1Zu+ItP8K+MrdIdc0qHUoYzuRbiNX2n2pkV9pHh3T47PSNOitbaEYiijUKi/QCsFGkX70ZIqe3t5JpFLpgDkClyjUy9DPLNE0kpy78/T0r2D4Fab9n8N3V8Vw13cEj/AHRwK8guI28nYoJkb5VA7k9K+k/CejroPh3T7EcGGJQw/wBo8n+dYVLI6ad27s26KKK5zQKKKKACk3D1o3D1oAWijNJuHrQAtFFFABRRRQAUUUUAFFIzBetcx4o8Vf2fI1lZhZLph8zZ4j/APr00rgbWo6zaaWpa4mEfoOpP4ViSeOo92IbWRx/ec7a5URtLIZp3aWU9WY5NTI4XkCrsO50B8cSd7HP/A6sW/jazZ1WdZLVm7sMrXNLMM9KefKl424oaVguegQ3UdzGrwusiH+JTkVPXmVu91pEnm2cpT1j6qa6vRPF0GolYLnFrc/3Sflb6VFgOioozwKM0hDZoxJE6N91hg/jXzTqGjNpev6jZEYWOdtv0JzX0NrOuWmj25eZxuwdsYPzN9K8mks11LUJ7yYbZJm3n29BW1PQiRyX9nMe2aibSxu+6K7CaztbdW3SqOe5qhNeafCeZVYegrpSl0RyvlW7OcFgBngUv2FK15NX01T979Kj/tzTP7/P0rT2dTszLnp9zMXTVb0JqddP8vnFaUOqabJjEq59+Kvx/Y5lAWVH+hrOUZx6GsZQlsyl4M0Uax4y02F+YoWM7D6dK+gdoyOO1eJaLdReHfEFtqH/ACzXKOB/dNeyWGpW+pQrNbSrKjAfdOSPY1yyTudkdtC4aSk3BqQyKBksAPUmsyhxOOtVb3ULewjMs8yRRjuxxXMa944SCR7XTALmdeDIfuof61zLwzX0xuL6Zp5evzdPwHaqUQOruPiBYDP2aGa6OfvKuBUH/CxFU/Pp0qj2YVgbooV4GPyqCS4VvT8qrQWp2Nr4+0q6kWOSSS1ZuMTLgfnXRwyRyRq0bB1PIYHIP415JNBHMpDKDml0vWL7wvcB7djPZ5+e2Y5GP9n0NKwX6Hr9FUNF1i21ixS5t33Iw5GeVPoavA5qAFooopAFFFFAGP4p1hdC0ua4P38bIx6seleeWMbybp5dumRusR3KwHqjDlT+tdJ8TL42OlWdkDhpXMjD/AHR0qhaSLFGsS9EGB7CrXQzlZMiPbzn+VcxqWgRapO14kU0F0f8AlrBJsY+5HQn3Iqp4l8YahpLy28WlLKynasrybQfXgVxt34z1i9kObqSHJ4ESbQPzrsp0JSs3oZSm4WS1O08P+BNT1e4bfbPbIOsk/wAq4+vSvb/C/wAHtP0W0Vb2GG8u5lzK0qhsf7ue9eQ+DtV1NrXfJJJcgHJaRyxNd1p+u30Lrh3IqMVTVJ8sdx4OrOquaWx7ZZ6PZ6auyztYbZe4iQKTVlRjpXnVj4u1N4lDMPzrp9K8RXEyqXlOfxrz1KN9D00pdjqJ42kjZFleHd1ZMZFcBqvwR0XVLhpopJbFj1jhxt/WuuOobhkk/nTH1ARnJ4q4pwZKqOL0PIr74FeRDJ9lv2kY8BZo8cfWuXvvhb4i0d2eOJb2E/xwPlh9R1r3w64rcHIqSOaK46kY+hFdEatTqc31WnLc+ar3w/rGn5MlhcqByWCFh+YFSaL4f17UyrWNlI6N0nxhfzr6Ckt43HKr+VRLZQqTshUcdOK1+sTjujJ4GDPm3Wvh3rMqbH02RG6sRIpP6c18wftN+H9W0iT+y9Rtprb96I4fMVhvz0we/4V+hd9pbMOE3+4OK8H/aE8B2+v8Ah+UX9rHLgB4mZRkZ9z+FejhMbOfutHlYnBxprmufmy2i3elapJBqFnPbzQPs8uVNjc+x6iu+0DVBMioG6V7n4h+E8V9b3Frd2MbRiNt7lBkN6Gu6+Efwa0GHSY7q5sLWe4KjErxAtj3PrXt1sUpx1R5EaHJLQ8i8P6VcTqm1M7uBxX1P8Ak2Xhq8UZxFdsPbkA07VfDem6FaTG1soLfA/5ZoBWX8GdT+xW+oRFsG4lU/XjGKmtBThG5pSnyy0PrePp9KsRt8lce1VC6qM0i3QB6n8qxLOjnkZAOcGnRSqRmsJtVijB3OB+NV4tbt2bHnpn60PYaTO1FxuGBxTj84615rc+NtNs3xLdwrjg/OKsWvj2zuCFFwme+ZF5qbiR3fmHdnOabu461ysfjTTW5+0oP+Bj/Grb+ItPA5uk/76FAfI6RWBHBzUoIx1rivDeqarqOtXKwWH2rTYFHmT+YBs/D1ru1GF96YXEopjkqMjFVnuQc9PzqJy5VdlRjd2Rz3jPxEdMRLSAk3U7YUDoB3NcXFqNzHIyzysqjqoOK0/ES6hfX/wBpkh8oE7U9h1FYWoOFjIJFelSpxUbvU4JzlzWQpv5xgCYge5q5b6pIAN0zfnWHuVupqeGQLzzXQr3OaxvJrUmcLMx9c0J4gnijx9okH/Aqw1BfpzVrS9AvdYnKWkWQvBkbhRUunFXuOzexYluBdMGdix9WqW2wrd+KfB4G1KMZN1bg/7oq5F4C1KYZaeAKO3NcE61OO8kdEKUnsjMnlGT9a5LxNK8bKwXI7+9dtfeCJoI2kaVMLyetcRrlwkWY5UGVOCprgxFejNJRdzsow5XqQ2OpXZlHkytCx7xMVJ/Ku38NeKJrT91NixuOhEjYzXltreaomqxW1hPMZpThIlJy2fQCvZtP8AhBq9/ArtOsFx5YaSMc4bGcDPp71wVqMKi17nbSqTi7I7K1vBdQB1bOf4gODUsRRsH1ria9T1WzivJrKzubtY7oCNoIGDYb1BHrWinh3U44l23sMrJjCPED09c1xSodDtVZPQ6W5uN+oQlMDJUhQfm5HSuV8XXWraN4u0mK3kaG1mdg0LHAJ2nrV9bbVbe9t4ppoQ+7DybcKo/wDrVJ46WefxVopDGCCFj8zMCoJB5B6571lTo8tWF+4SqXi35HpXwMv9TvNIujfXUl0EkAjaViwzjmvVK8f+Cs/nwakW/vL/Kt6vYq55FRUUUUAFB4oooA4H4owF/CskiDLRSK2B6ZxXnelFvMT617Dq9j9v0u4t8Z3oQPrXk1lAdLkaF+o70n0Bmjt3Niuc0yTBGDXO+I7pYbSVi2Dg4B6moq1FTg5MuEXOSijqGlW3jZz0UZr5n/aJ+JFzJY+H/CYufs3meJGluo/4XEIG0H69a7T4kfGfQvCqpaw3HnXYXY8dqysF/Gr/hz4P8ACWvzeJPHHxC0v/hJNTnVrm0huVykKR/dG0emf0pxSjoRLXQ7Gfx5rPhqS5GjaxfaXczD9+sFwyrn3FcFqPjnxfJNun8TakW7E3LZrl/D37J/g+XxrrFvdQal/wAI/Gyzaennoyo4GV7cjcK7+8+DFna6W8Vprd1DLg7N0SFV/GqJsTWfi3WpYV8/V7uRl6s054rQ8Z+DLfV/A1pqGqRzXt3fTxtbXE7lpEReTt/rXnfhz4e3bXL2sWq3cFuJcSE5yx71698W7LU/DvgHwlpF5dG5bSbJkZiuCW4yTSaA9V+AU0kfw0hVhhVaRVPqOO9euR5HpXjHwGuIz4Dg2EcGQ/nr/OvXlz3HFeLiP4jO6n8KFzRSZpayCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAMbxr4gt/Cfha+1W5/1cEfyDu7nhQPqa+O/h3pMviLxtqmq3W6S5aWadpG6k5r2v9rrxodB8G6boEDlbjVZsy47QoRn8+K8w+EFlNHHJJHJIhM21mVsZGetawfusy6k3xX8R6he6kdKS48mxt8A20b7d+Op+tefRB5N26SVmPVi5rc8eaWF1mZoWB8w7mYf3q5jT5VZMEc56d63jFoym09DHmubm3lJ8+UhuT85qCTUrp2HmTSP8AV2NdxrumQSadtRAJFGNw5JqDS9EtjFl4lb6iu6Fjmc0Yujyq8Kkk9Kp3siRLzXRPpNvGjFEVSO2K5bUVPm4qoQv1E5WR0nhPxjqvgbVRfaTcy2u/hwhwH+oq/4t+Nmv+LI4zdyrGigKqRDaABXCRkqeTxSNJkk459aozdxGuJSSTIR+NVnZifmZj/wI1I65PJqHYM85ppIltsaFz37VoaXod9q0xS2gdkHLMBwKitomkuFAGdxr0jRI/sFuGwFaRQBjqB61nUcYqyNIxbd2R2PgqSNQ00gJ9BXQWmjW9qmFXJ96tqMdO1LvWuCU5S3OuMVHYqvotkzFngBz261Wl0GwKkCAD6E1q596M4HNS5SXUuMY9jlbjw3Yfd8lc5z0rPuPC9ooxsrsWw4+8M+mRWdqqw2lqzyTqoAzgkV14XEzU1CW5FSnBxbR5jqXhiydiWjGazX8LWgJxGBXYakyTeYQpIBOCBWAZCccnFe3GqmrM4JU3F6D9M0OxsGLCEEjuelcv4t8O2t0yTxoPlYEe1dJBIVyQT1rS06BJbZ43GVYf0rmxNKFeDi0b0Kso1LxO38HXAuNHtWznMYGfXHFdArHNcZ4G3W9s9oedrEAexxXaLwc18lKPLJo+ii7pMcKKQUtSUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf/9k="
+            <img src="data:image/jpeg;base64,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"
               alt="Thermomètre de bain tortue"
               style="width:220px; height:auto; display:block; border:2px solid var(--rouge);
                      clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
@@ -624,7 +819,7 @@
   <div id="page-projet-kart" class="page">
     <div class="projet-page">
       <div class="projet-hero">
-        <button class="back-btn" onclick="showPage('accueil')">Retour à l'accueil</button>
+        <button class="back-btn" onclick="showPage('accueil', 'projets-section')">Retour aux projets</button>
         <div class="projet-tag">// Mécatronique · 2024</div>
         <div class="projet-titre">KART<br><span class="accent">ÉLECTRIQUE</span></div>
         <p class="projet-description">Réalisation d'un kart électrique avec sa télécommande, en respectant les exigences du cahier des charges.</p>
@@ -658,7 +853,7 @@
   <div id="page-projet-autonome" class="page">
     <div class="projet-page">
       <div class="projet-hero">
-        <button class="back-btn" onclick="showPage('accueil')">Retour à l'accueil</button>
+        <button class="back-btn" onclick="showPage('accueil', 'projets-section')">Retour aux projets</button>
         <div class="projet-tag">// Robotique · 2024</div>
         <div class="projet-titre">PROJET<br><span class="accent">AUTONOME</span></div>
         <p class="projet-description">Description de votre projet. Présentez ici le contexte, les enjeux et les objectifs.</p>
@@ -699,25 +894,9 @@
           setTimeout(() => {
             const el = document.getElementById(scrollTo);
             if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
+          }, 50);
         }
       }
-      // Fermer le menu mobile si ouvert
-      const menu = document.getElementById('nav-menu');
-      const hamburger = document.getElementById('hamburger');
-      menu.classList.remove('open');
-      hamburger.classList.remove('open');
-    }
-
-    function navTo(pageId, scrollTo) {
-      showPage(pageId, scrollTo);
-    }
-
-    function toggleMenu() {
-      const menu = document.getElementById('nav-menu');
-      const hamburger = document.getElementById('hamburger');
-      menu.classList.toggle('open');
-      hamburger.classList.toggle('open');
     }
 
     function toggleTheme() {
@@ -736,53 +915,33 @@
       document.getElementById('btn-light').classList.add('active');
     }
 
-    // Animation des barres de compétences au scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll('.skill-fill').forEach(bar => {
-            bar.classList.add('animated');
-          });
+    // Filtres outils
+    function filterTools(btn) {
+      const filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tool-card').forEach(card => {
+        if (filter === 'tous' || card.getAttribute('data-cat') === filter) {
+          card.removeAttribute('data-hidden');
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
         }
       });
-    }, { threshold: 0.3 });
+    }
 
-    const skillsList = document.getElementById('skills-list');
-    if (skillsList) observer.observe(skillsList);
-
-    // Feedback formulaire de contact
-    const form = document.getElementById('contact-form');
-    const feedback = document.getElementById('form-feedback');
-    const submitBtn = document.getElementById('form-submit');
-
-    if (form) {
-      form.addEventListener('submit', async (e) => {
+    // Drag to scroll frise
+    const tl = document.getElementById('timeline-outer');
+    if (tl) {
+      let isDown = false, startX, scrollLeft;
+      tl.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - tl.offsetLeft; scrollLeft = tl.scrollLeft; });
+      tl.addEventListener('mouseleave', () => isDown = false);
+      tl.addEventListener('mouseup', () => isDown = false);
+      tl.addEventListener('mousemove', e => {
+        if (!isDown) return;
         e.preventDefault();
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Envoi en cours...';
-        feedback.className = 'form-feedback';
-        feedback.classList.remove('visible');
-
-        try {
-          const res = await fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
-          });
-          if (res.ok) {
-            feedback.textContent = '✓ Message envoyé avec succès !';
-            feedback.className = 'form-feedback success visible';
-            form.reset();
-          } else {
-            throw new Error();
-          }
-        } catch {
-          feedback.textContent = '✗ Erreur lors de l\'envoi. Réessayez ou contactez par email.';
-          feedback.className = 'form-feedback error visible';
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Envoyer le message';
-        }
+        const x = e.pageX - tl.offsetLeft;
+        tl.scrollLeft = scrollLeft - (x - startX) * 1.5;
       });
     }
   </script>
