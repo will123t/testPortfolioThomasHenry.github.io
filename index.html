@@ -719,6 +719,68 @@
     .comp-nav-btn:hover { background: color-mix(in srgb, var(--comp) 15%, transparent); }
     .comp-link { background: none; border: none; cursor: pointer; font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 0.8rem; padding: 0; }
     .comp-link:hover { text-decoration: underline; }
+
+    /* ── Page Kart à hélice ── */
+    .kart-body { padding: 4rem 8rem; background: var(--bg); }
+    .kart-body .projet-text + .projet-text { margin-top: 1rem; }
+    .kart-body .projet-text b { color: var(--text); }
+    .kart-intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; margin-bottom: 3.5rem; align-items: start; }
+    .kart-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .kart-stat { background: var(--card-bg); padding: 1.4rem 1.2rem; }
+    .kart-stat-v { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.9rem; color: var(--rouge-vif); line-height: 1; margin-bottom: 0.5rem; }
+    .kart-stat-l { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+    .kart-archi { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .kart-card { background: var(--card-bg); border: 1px solid var(--border); border-top: 3px solid var(--rouge); padding: 1.5rem; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+    .kart-card-tag { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--rouge-vif); margin-bottom: 1rem; }
+    .kart-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .kart-card li { font-size: 0.93rem; color: var(--text-muted); line-height: 1.55; padding-left: 1rem; position: relative; }
+    .kart-card li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; background: var(--rouge); transform: rotate(45deg); }
+    .kart-card li b { color: var(--text); }
+    .nec-frame { display: flex; align-items: flex-end; gap: 0.5rem; margin: 1.5rem 0 0.8rem; overflow-x: auto; padding-bottom: 0.4rem; }
+    .nec-byte { border: 1px solid var(--border); background: var(--card-bg); padding: 0.6rem 0.7rem 0.7rem; }
+    .nec-byte-title { font-family: 'Orbitron', monospace; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text); margin-bottom: 0.5rem; }
+    .nec-row { display: flex; gap: 0.4rem; }
+    .nec-field { display: flex; flex-direction: column; gap: 0.35rem; width: min-content; }
+    .nec-bits { display: flex; }
+    .nec-bits span { font-family: 'Share Tech Mono', monospace; font-size: 0.95rem; min-width: 1.7rem; padding: 0.45rem 0.35rem; text-align: center; border: 1px solid var(--k, var(--border)); background: color-mix(in srgb, var(--k, transparent) 14%, transparent); color: var(--text); white-space: nowrap; }
+    .nec-bits span + span { border-left: none; }
+    .nec-label { font-family: 'Share Tech Mono', monospace; font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); line-height: 1.3; }
+    .nec-head, .nec-inv { justify-content: flex-end; }
+    .nec-head .nec-bits span, .nec-inv .nec-bits span { font-size: 0.72rem; color: var(--text-muted); padding: 0.55rem 0.5rem; }
+    .nec-k { --k: #ff8c3a; } .nec-team { --k: #cc0000; } .nec-v { --k: #00b050; } .nec-d { --k: #3d8bd9; }
+    .nec-caption { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+    .nec-caption b { color: var(--text); font-family: 'Share Tech Mono', monospace; }
+    .kart-role { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .kart-role-item { display: flex; gap: 1rem; background: var(--card-bg); border: 1px solid var(--border); padding: 1.3rem; }
+    .kart-role-n { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.4rem; color: var(--rouge-vif); line-height: 1; }
+    .kart-role-item b { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; color: var(--text); }
+    .kart-role-item p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin-top: 0.4rem; }
+    .kart-result { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: start; }
+    .kart-lesson { border-left: 3px solid var(--rouge); background: rgba(204,0,0,0.06); padding: 1.2rem 1.4rem; }
+    .kart-lesson-t { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--rouge-vif); margin-bottom: 0.5rem; }
+    .kart-lesson p { font-size: 0.95rem; color: var(--text); line-height: 1.6; }
+    .kart-comps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .kart-comp { border: 1px solid var(--border); border-top: 3px solid var(--comp); background: var(--card-bg); padding: 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .kart-comp h3 { font-family: 'Orbitron', monospace; font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; color: var(--comp); }
+    .kart-comp p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
+    .kart-comp .comp-link { align-self: flex-start; text-align: left; }
+
+    /* ── Page Thermomètre ── */
+    .tdb-gauge { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.8rem 0 2.6rem; border: 1px solid var(--border); }
+    .tdb-zone { padding: 1.2rem 1rem 1.3rem; display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start; background: color-mix(in srgb, var(--z) 12%, var(--card-bg)); border-top: 4px solid var(--z); }
+    .tdb-zone b { font-family: 'Orbitron', monospace; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text); }
+    .tdb-zone small { font-size: 0.85rem; color: var(--text-muted); }
+    .tdb-led { width: 14px; height: 14px; border-radius: 50%; background: var(--z); box-shadow: 0 0 12px var(--z); margin-bottom: 0.3rem; }
+    .tdb-cold { --z: #3d8bd9; } .tdb-warm { --z: #00b050; } .tdb-hot { --z: #e60000; }
+    .tdb-mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--text); }
+    .tdb-mark span { position: absolute; bottom: -1.6rem; left: 50%; transform: translateX(-50%); font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; }
+    .tdb-chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tdb-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .tdb-res { background: var(--card-bg); padding: 1.2rem; }
+    .tdb-res-l { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+    .tdb-res-v { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.35rem; color: #00b050; margin: 0.4rem 0; }
+    .tdb-res-t { font-size: 0.82rem; color: var(--text-muted); }
+    .tdb-res-t::before { content: '✓ '; color: #00b050; font-weight: 700; }
     @media (max-width: 900px) {
       section, nav, footer, .projet-hero, .projet-body { padding-left:2rem; padding-right:2rem; }
       #hero { padding:6rem 2rem 4rem; }
@@ -766,6 +828,12 @@
       .comp-page-sub-head { flex-direction: column; gap: 0.3rem; }
       .comp-page-sub .ac-list { padding-left: 0; }
       .comp-nav-btn { padding: 0.7rem 0.9rem; font-size: 0.62rem; }
+
+      .kart-body { padding: 3rem 2rem; }
+      .kart-intro, .kart-archi, .kart-role, .kart-result { grid-template-columns: 1fr; }
+
+      .tdb-gauge, .tdb-chain, .tdb-results { grid-template-columns: 1fr; }
+      .tdb-mark { display: none; }
     }
   </style>
 </head>
@@ -783,7 +851,7 @@
         <a onclick="dropdownClick(event, this, 'projets-section')">Projets</a>
         <ul class="dropdown-menu">
           <li><a onclick="navGo('projet-thermometre')"><span class="dd-dot"></span>Thermomètre de bain</a></li>
-          <li><a onclick="navGo('projet-kart')"><span class="dd-dot"></span>Kart électrique</a></li>
+          <li><a onclick="navGo('projet-kart')"><span class="dd-dot"></span>Kart à hélice</a></li>
           <li><a onclick="navGo('projet-autonome')"><span class="dd-dot"></span>Projet autonome</a></li>
           <li class="dd-sep"></li>
           <li><a onclick="navGo('accueil', 'projets-section')">Tous les projets</a></li>
@@ -850,14 +918,14 @@
           <div class="card-corner"></div>
           <div class="card-tag">Électronique</div>
           <h3>Thermomètre de bain</h3>
-          <p>Construction d'un thermomètre de bain pour bébé, en respectant les exigences du cahier des charges.</p>
+          <p>Thermomètre de bain pour bébé en électronique analogique : capteur LM35, comparateurs à AOP et logique NOR pour trois voyants. 10 exigences sur 10 conformes.</p>
           <div class="card-cta">Voir le projet</div>
         </div>
         <div class="card" onclick="showPage('projet-kart')">
           <div class="card-corner"></div>
-          <div class="card-tag">Mécatronique</div>
-          <h3>Kart électrique</h3>
-          <p>Réalisation d'un kart électrique avec sa télécommande, en respectant les exigences du cahier des charges.</p>
+          <div class="card-tag">Électronique embarquée</div>
+          <h3>Kart à hélice</h3>
+          <p>Kart à hélice et sa télécommande infrarouge (protocole NEC) à base d'ATmega328P, conçus, fabriqués et vérifiés en équipe de 8.</p>
           <div class="card-cta">Voir le projet</div>
         </div>
         <div class="card" onclick="showPage('projet-autonome')">
@@ -1086,12 +1154,13 @@
         <button class="back-btn" onclick="showPage('accueil', 'projets-section')">Retour aux projets</button>
         <div class="projet-hero-inner" style="display:flex; align-items:center; justify-content:space-between; gap:3rem; flex-wrap:wrap;">
           <div style="flex:1; min-width:280px;">
-            <div class="projet-tag">// Électronique · 2024</div>
+            <div class="projet-tag">// SAÉ S1 · Électronique · 2025</div>
             <div class="projet-titre"><span class="accent">THERMOMÈTRE</span><br>DE BAIN</div>
-            <p class="projet-description">Construction d'un thermomètre de bain pour bébé, conçu et réalisé en suivant rigoureusement les exigences du cahier des charges.</p>
+            <p class="projet-description">Concevoir, fabriquer et vérifier un thermomètre de bain pour bébé qui indique par trois voyants si l'eau est froide, tiède ou chaude, en respectant les 10 exigences du cahier des charges.</p>
             <div class="projet-meta">
               <div class="meta-item"><div class="meta-label">Statut</div><div class="meta-value">Terminé</div></div>
               <div class="meta-item"><div class="meta-label">Durée</div><div class="meta-value">40 heures</div></div>
+              <div class="meta-item"><div class="meta-label">Équipe</div><div class="meta-value">4 étudiants · EQ32</div></div>
               <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Électronique</div></div>
               <div class="meta-item">
                 <div class="meta-label">Cahier des charges</div>
@@ -1108,33 +1177,71 @@
           </div>
         </div>
       </div>
-      <div class="projet-body">
-        <div>
-          <div class="projet-section-title">// Objectif</div>
-          <div class="projet-section-h">Description du projet</div>
-          <p class="projet-text">Le but de ce projet est de construire un thermomètre de bain pour bébé. Pour cela nous avons procédé en plusieurs étapes :</p>
-          <br>
-          <p class="projet-text">1° Conception préliminaire</p>
-          <p class="projet-text">2° Conception détaillée</p>
-          <p class="projet-text">3° Fabrication prototype</p>
-          <p class="projet-text">4° Vérification des exigences</p>
-        </div>
-        <div>
-          <div class="projet-section-title">// Stack technique</div>
-          <div class="projet-section-h">Technologies utilisées</div>
-          <div class="tech-list">
-            <span class="tech-badge">Isis</span>
-            <span class="tech-badge">Ares</span>
-            <span class="tech-badge">Google Drive</span>
-            <span class="tech-badge">Google Doc</span>
-            <span class="tech-badge">Insoleuse</span>
-            <span class="tech-badge">Graveuse</span>
-            <span class="tech-badge">Osiloscop</span>
-            <span class="tech-badge">Alimentation de table</span>
-            <span class="tech-badge">apéremétre</span>
+      <div class="kart-body">
+        <div class="kart-intro">
+          <div>
+            <div class="projet-section-title">// Contexte</div>
+            <div class="projet-section-h">Le projet</div>
+            <p class="projet-text">Pour un client fictif (Baby Corporation), notre équipe de quatre a conçu un thermomètre de bain pour bébé. Un capteur mesure la température de l'eau et trois voyants indiquent si elle est <b>froide</b>, <b>tiède</b> ou <b>chaude</b>. Le tout fonctionne sans microcontrôleur, uniquement en électronique analogique et logique.</p>
+            <p class="projet-text">Le projet a suivi le cycle en V : <b>cahier des charges</b> → <b>dossier de conception</b> → <b>dossier de fabrication</b> → <b>dossier de vérification</b>. Chacune des 10 exigences du client a été justifiée en conception puis prouvée par un essai.</p>
+          </div>
+          <div class="kart-stats">
+            <div class="kart-stat"><div class="kart-stat-v">40 h</div><div class="kart-stat-l">de la conception à la démonstration</div></div>
+            <div class="kart-stat"><div class="kart-stat-v">7,32 €</div><div class="kart-stat-l">TTC de composants, pour un plafond de 20 €</div></div>
+            <div class="kart-stat"><div class="kart-stat-v">44 h</div><div class="kart-stat-l">d'autonomie mesurée, pour 24 h exigées</div></div>
+            <div class="kart-stat"><div class="kart-stat-v">10 / 10</div><div class="kart-stat-l">exigences conformes à la vérification</div></div>
           </div>
         </div>
+
+        <div class="projet-section-title">// Fonctionnement</div>
+        <div class="projet-section-h">Trois zones de température</div>
+        <p class="projet-text">Le capteur LM35 délivre 10 mV par °C. Un pont diviseur de trois résistances fixe deux tensions de seuil (0,36 V pour 36 °C et 0,39 V pour 39 °C). Deux comparateurs et une porte NOR allument ensuite le bon voyant.</p>
+        <div class="tdb-gauge">
+          <div class="tdb-zone tdb-cold"><span class="tdb-led"></span><b>Eau froide</b><small>moins de 36 °C · LED bleue</small></div>
+          <div class="tdb-zone tdb-warm"><span class="tdb-led"></span><b>Eau tiède</b><small>entre 36 et 39 °C · LED verte</small></div>
+          <div class="tdb-zone tdb-hot"><span class="tdb-led"></span><b>Eau chaude</b><small>plus de 39 °C · LED rouge</small></div>
+          <div class="tdb-mark" style="left:33.33%"><span>36 °C · 0,36 V</span></div>
+          <div class="tdb-mark" style="left:66.66%"><span>39 °C · 0,39 V</span></div>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Architecture</div>
+        <div class="projet-section-h">Une chaîne en quatre étages</div>
+        <div class="tdb-chain">
+          <div class="kart-card"><div class="kart-card-tag">01 · Acquisition</div><ul><li>Capteur de température <b>LM35</b> (10 mV/°C)</li><li>Pont diviseur de 3 résistances pour créer les deux seuils</li></ul></div>
+          <div class="kart-card"><div class="kart-card-tag">02 · Traitement</div><ul><li>2 AOP <b>MCP6002</b> montés en comparateurs</li><li>Porte logique <b>NOR SN74HC02N</b> : « tiède » est actif quand l'eau n'est ni froide ni chaude</li></ul></div>
+          <div class="kart-card"><div class="kart-card-tag">03 · Action</div><ul><li>LED rouge TLDR4900, verte HLMP-Y801, bleue MP000436</li><li>Résistances de 620 Ω, 1 kΩ et 4,7 kΩ pour obtenir 50 mcd</li></ul></div>
+          <div class="kart-card"><div class="kart-card-tag">04 · Énergie</div><ul><li>Batterie LiPo 2S 7,4 V · 350 mAh</li><li>Régulateur <b>LM78L05</b> (5 V) et interrupteur marche/arrêt</li><li>Carte double face 100 × 60 mm</li></ul></div>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Mon rôle</div>
+        <div class="projet-section-h">Ce que j'ai réalisé</div>
+        <div class="kart-role">
+          <div class="kart-role-item"><span class="kart-role-n">01</span><div><b>Conception du traitement</b><p>Choix des deux AOP MCP6002 comme comparateurs (moins chers et plus compacts qu'un comparateur dédié, sortie push-pull) et de la porte NOR qui crée l'information « eau tiède ».</p></div></div>
+          <div class="kart-role-item"><span class="kart-role-n">02</span><div><b>Voyants et intensités</b><p>Choix des trois LED et calcul de leurs résistances avec R = (Vcc − Vol − VF) / IF, puis normalisation en série E24 : 620 Ω, 1 kΩ et 4,7 kΩ.</p></div></div>
+          <div class="kart-role-item"><span class="kart-role-n">03</span><div><b>Simulation et schéma</b><p>Test des comparateurs et de la porte NOR en simulation sous ISIS. Réalisation du schéma électrique détaillé, du suivi du délai et de la conclusion du dossier de conception.</p></div></div>
+          <div class="kart-role-item"><span class="kart-role-n">04</span><div><b>Essais de vérification</b><p>Rédaction et réalisation des essais de seuils en étuve, d'autonomie, d'intensité lumineuse et de marche/arrêt, puis de la conclusion du dossier de vérification.</p></div></div>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Résultat</div>
+        <div class="projet-section-h">Vérification : tout est conforme</div>
+        <div class="tdb-results">
+          <div class="tdb-res"><div class="tdb-res-l">Seuil chaud</div><div class="tdb-res-v">39,2 °C</div><div class="tdb-res-t">attendu 39,0 °C ± 5 %</div></div>
+          <div class="tdb-res"><div class="tdb-res-l">Seuil froid</div><div class="tdb-res-v">36,0 °C</div><div class="tdb-res-t">attendu 36,0 °C ± 5 %</div></div>
+          <div class="tdb-res"><div class="tdb-res-l">Autonomie</div><div class="tdb-res-v">44 h 18</div><div class="tdb-res-t">7,9 mA mesurés · 24 h exigées</div></div>
+          <div class="tdb-res"><div class="tdb-res-l">Intensité des LED</div><div class="tdb-res-v">46 – 52 mcd</div><div class="tdb-res-t">attendu 45 à 55 mcd</div></div>
+        </div>
+        <div class="kart-result" style="margin-top:1.5rem">
+          <p class="projet-text">Les seuils ont été vérifiés en <b>étuve</b> : on chauffe la carte au-delà du seuil chaud, puis on relève le basculement des voyants pendant le refroidissement. Pour l'intensité, nous avons mesuré la tension aux bornes de chaque résistance, calculé le courant avec la loi d'Ohm, puis l'intensité lumineuse à partir des données constructeur.</p>
+          <div class="kart-lesson"><div class="kart-lesson-t">Ce que j'en retiens</div><p>Une conception bien justifiée par le calcul se vérifie facilement : les valeurs mesurées sont restées très proches de celles prévues dans le dossier de conception.</p></div>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Stack technique</div>
+        <div class="projet-section-h">Technologies utilisées</div>
+        <div class="tech-list">
+          <span class="tech-badge">Proteus ISIS</span><span class="tech-badge">Proteus ARES</span><span class="tech-badge">LM35</span><span class="tech-badge">AOP MCP6002</span><span class="tech-badge">Logique NOR</span><span class="tech-badge">Insoleuse</span><span class="tech-badge">Graveuse</span><span class="tech-badge">Soudure</span><span class="tech-badge">Étuve</span><span class="tech-badge">Oscilloscope</span><span class="tech-badge">Multimètre</span><span class="tech-badge">Alimentation de table</span><span class="tech-badge">Google Docs</span>
+        </div>
       </div>
+
        <!-- Galerie du projet -->
       <div class="gallery-wrap" style="padding: 0 8rem 4rem; background: var(--bg);">
         <div style="font-family:'Orbitron',monospace; font-size:0.65rem; letter-spacing:5px; color:var(--rouge-vif); text-transform:uppercase; margin-bottom:1rem;">// Galerie</div>
@@ -1168,18 +1275,32 @@
         <img id="lightbox-img" style="max-width:90vw; max-height:90vh; border:2px solid var(--rouge); box-shadow:0 0 60px var(--rouge-glow);"/>
       </div>
 
-      <div class="projet-comp"><div style="display:flex; gap:20px; flex-wrap:wrap;">
-        <div style="flex:1; min-width:280px; border:3px solid red; padding:20px; border-radius:8px;">
-          <h3 style="color:red; margin-bottom:10px;">Concevoir</h3>
-          <p>Lors de ce projet, j’ai appris à concevoir une carte électronique avec des capteurs, des AOP (amplificateurs opérationnels) et des portes logiques. Dans ce projet, les portes logiques et les AOP servent à créer des seuils permettant l’allumage des LED.</p>
-          <button class="comp-link" style="color:red" onclick="showPage('comp-concevoir')">Voir la compétence Concevoir →</button>
+      <div class="kart-body" style="padding-top:0">
+        <div class="projet-section-title">// Compétences BUT GEII</div>
+        <div class="projet-section-h">Compétences mobilisées</div>
+        <div class="kart-comps">
+          <div class="kart-comp" style="--comp:#e60000">
+            <h3>Concevoir</h3>
+            <p>Avec Rafaël Granero, j&#x27;ai conçu l&#x27;étage de traitement : deux AOP MCP6002 montés en comparateurs et une porte NOR SN74HC02N pour générer les informations « eau froide », « eau tiède » et « eau chaude ». J&#x27;ai aussi choisi les trois LED et calculé leurs résistances pour obtenir 50 mcd.</p>
+            <button class="comp-link" style="color:#e60000" onclick="showPage('comp-concevoir')">Voir la compétence Concevoir →</button>
+          </div>
+          <div class="kart-comp" style="--comp:#ff8c3a">
+            <h3>Vérifier</h3>
+            <p>Avec Lily Brito--Boyer, j&#x27;ai mené les essais de vérification : seuils mesurés en étuve (36,0 °C et 39,2 °C), autonomie calculée à partir de la consommation réelle (44 h pour 24 h exigées) et intensité de chaque LED (entre 46 et 52 mcd pour 45 à 55 mcd attendus).</p>
+            <button class="comp-link" style="color:#ff8c3a" onclick="showPage('comp-verifier')">Voir la compétence Vérifier →</button>
+          </div>
+          <div class="kart-comp" style="--comp:#00b050">
+            <h3>Implanter</h3>
+            <p>Fabrication de la carte double face (insolation, gravure, soudure), puis mise sous tension et essais sur le prototype. La matrice de conformité finale montre que toutes les exigences du cahier des charges sont respectées.</p>
+            <button class="comp-link" style="color:#00b050" onclick="showPage('comp-implanter')">Voir la compétence Implanter →</button>
+          </div>
+          <div class="kart-comp" style="--comp:#d966c8">
+            <h3>Manager</h3>
+            <p>Projet mené à quatre en binômes rédacteur / relecteur, avec un planning de développement suivi sur 40 h et un budget de 7,32 € TTC pour un plafond de 20 €.</p>
+            <button class="comp-link" style="color:#d966c8" onclick="showPage('comp-manager')">Voir la compétence Manager →</button>
+          </div>
         </div>
-        <div style="flex:1; min-width:280px; border:3px solid green; padding:20px; border-radius:8px;">
-          <h3 style="color:green; margin-bottom:10px;">Vérifier</h3>
-          <p>Dans ce projet, j’ai appris à vérifier le fonctionnement des AOP et des portes logiques à travers des simulations sur ISIS. J’ai également appris à vérifier le fonctionnement et la continuité des pistes à l’aide d’un multimètre.</p>
-          <button class="comp-link" style="color:green" onclick="showPage('comp-verifier')">Voir la compétence Vérifier →</button>
-        </div>
-      </div></div>
+      </div>
     </div>
     <footer><p>© 2025 — Thomas Henry · Tous droits réservés</p><div class="rog-logo">PORTFOLIO</div></footer>
   </div>
@@ -1189,28 +1310,122 @@
     <div class="projet-page">
       <div class="projet-hero">
         <button class="back-btn" onclick="showPage('accueil', 'projets-section')">Retour aux projets</button>
-        <div class="projet-tag">// Mécatronique · 2024</div>
-        <div class="projet-titre">KART<br><span class="accent">ÉLECTRIQUE</span></div>
-        <p class="projet-description">Réalisation d'un kart électrique avec sa télécommande, en respectant les exigences du cahier des charges.</p>
+        <div class="projet-tag">// SAÉ S2 · Électronique embarquée · 2026</div>
+        <div class="projet-titre">KART À<br><span class="accent">HÉLICE</span></div>
+        <p class="projet-description">Concevoir, fabriquer et vérifier un kart à hélice d'intérieur et sa télécommande infrarouge, pour un client fictif (Toy Corporation), en respectant toutes les exigences du cahier des charges.</p>
         <div class="projet-meta">
           <div class="meta-item"><div class="meta-label">Statut</div><div class="meta-value">Terminé</div></div>
-          <div class="meta-item"><div class="meta-label">Durée</div><div class="meta-value">À compléter</div></div>
-          <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Mécatronique</div></div>
+          <div class="meta-item"><div class="meta-label">Durée</div><div class="meta-value">58 h</div></div>
+          <div class="meta-item"><div class="meta-label">Équipe</div><div class="meta-value">8 étudiants · EQ32</div></div>
+          <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Électronique embarquée</div></div>
         </div>
       </div>
-      <div class="projet-body">
-        <div>
-          <div class="projet-section-title">// Objectif</div>
-          <div class="projet-section-h">Description du projet</div>
-          <p class="projet-text">Le but de ce projet est de réaliser un kart électrique avec sa télécommande. Décrivez ici les détails.</p>
+
+      <div class="kart-body">
+        <div class="kart-intro">
+          <div>
+            <div class="projet-section-title">// Contexte</div>
+            <div class="projet-section-h">Le projet</div>
+            <p class="projet-text">Le kart est piloté à distance par une télécommande qui envoie ses ordres en infrarouge selon le protocole <b>NEC</b>. La télécommande lit deux potentiomètres (vitesse et direction) et un bouton de klaxon. Le kart décode les trames et commande son moteur brushless à hélice, le servomoteur de direction, un buzzer et deux voyants. Par sécurité, il coupe le moteur s'il perd le signal.</p>
+            <p class="projet-text">Le projet a suivi le cycle en V de la norme qualité ISO 9001 : <b>cahier des charges</b> → <b>dossier de conception</b> → <b>dossier de fabrication</b> → <b>dossier de vérification</b>. Chaque exigence du client est tracée jusqu'à l'essai qui prouve qu'elle est respectée.</p>
+          </div>
+          <div class="kart-stats">
+            <div class="kart-stat"><div class="kart-stat-v">58 h</div><div class="kart-stat-l">de la conception à la démonstration</div></div>
+            <div class="kart-stat"><div class="kart-stat-v">83 €</div><div class="kart-stat-l">TTC de composants, pour un plafond de 160 €</div></div>
+            <div class="kart-stat"><div class="kart-stat-v">10 m</div><div class="kart-stat-l">de portée infrarouge exigée</div></div>
+            <div class="kart-stat"><div class="kart-stat-v">100 %</div><div class="kart-stat-l">des exigences conformes à la vérification</div></div>
+          </div>
         </div>
-        <div>
-          <div class="projet-section-title">// Stack technique</div>
-          <div class="projet-section-h">Technologies utilisées</div>
-          <div class="tech-list">
-            <span class="tech-badge">À compléter</span>
-            <span class="tech-badge">À compléter</span>
-            <span class="tech-badge">À compléter</span>
+
+        <div class="projet-section-title">// Architecture</div>
+        <div class="projet-section-h">Deux cartes, un même cœur : l'ATmega328P</div>
+        <div class="kart-archi">
+          <div class="kart-card">
+            <div class="kart-card-tag">Émetteur · télécommande</div>
+            <ul>
+              <li><b>Acquisition</b> : 2 potentiomètres rectilignes (vitesse, direction) et un bouton poussoir de klaxon</li>
+              <li><b>Traitement</b> : ATmega328P, conversion analogique-numérique puis construction des trames NEC</li>
+              <li><b>Action</b> : 2 LED infrarouges TSAL6200 pilotées par un transistor BC337 (plus de 200 mA crête par LED)</li>
+              <li><b>Énergie</b> : batterie LiPo 2S (7,4 V), régulation 5 V, interrupteur et voyant de mise sous tension</li>
+              <li><b>Carte</b> : 120 × 80 mm</li>
+            </ul>
+          </div>
+          <div class="kart-card">
+            <div class="kart-card-tag">Récepteur · kart</div>
+            <ul>
+              <li><b>Acquisition</b> : récepteur infrarouge TSOP4438</li>
+              <li><b>Traitement</b> : ATmega328P, décodage et contrôle de la trame, vérification de l'adresse d'équipe, sécurité en cas de perte de signal</li>
+              <li><b>Action</b> : PWM vers le contrôleur brushless (moteur Turnigy 1400 kV et hélice) et vers le servomoteur de direction (±30°), buzzer de klaxon à 4 kHz, LED verte (sous tension) et LED bleue (trame valide)</li>
+              <li><b>Énergie</b> : batterie LiPo 2S, 5 V fourni par le BEC du contrôleur brushless</li>
+              <li><b>Carte</b> : 100 × 75 mm</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Protocole</div>
+        <div class="projet-section-h">La trame infrarouge NEC</div>
+        <p class="projet-text">La télécommande code toutes ses informations dans deux octets. Elle envoie une nouvelle trame dès qu'une valeur change (période minimale de 108 ms), sinon elle répète la même trame toutes les 333 ms.</p>
+        
+          <div class="nec-frame">
+            <div class="nec-field nec-head"><div class="nec-bits"><span>9 ms</span><span>4,5 ms</span></div><div class="nec-label">En-tête</div></div>
+            <div class="nec-byte">
+              <div class="nec-byte-title">Adresse</div>
+              <div class="nec-row"><div class="nec-field nec-k"><div class="nec-bits"><span>1</span></div><div class="nec-label">Klaxon</div></div><div class="nec-field nec-team"><div class="nec-bits"><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></div><div class="nec-label">N° d'équipe 0x32</div></div></div>
+            </div>
+            <div class="nec-field nec-inv"><div class="nec-bits"><span>~ adresse</span></div><div class="nec-label">Contrôle</div></div>
+            <div class="nec-byte">
+              <div class="nec-byte-title">Donnée</div>
+              <div class="nec-row"><div class="nec-field nec-v"><div class="nec-bits"><span>1</span><span>1</span><span>1</span></div><div class="nec-label">Vitesse · 3 bits</div></div><div class="nec-field nec-d"><div class="nec-bits"><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span></div><div class="nec-label">Direction · 5 bits</div></div></div>
+            </div>
+            <div class="nec-field nec-inv"><div class="nec-bits"><span>~ donnée</span></div><div class="nec-label">Contrôle</div></div>
+          </div>
+          <p class="nec-caption">Exemple : klaxon appuyé, pleine vitesse, roues droites. L'adresse passe de <b>0x32</b> à <b>0xB2</b> quand on appuie sur le klaxon — résultat relevé à l'oscilloscope pendant la vérification.</p>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Mon rôle</div>
+        <div class="projet-section-h">Ce que j'ai réalisé</div>
+        <div class="kart-role">
+          <div class="kart-role-item"><span class="kart-role-n">01</span><div><b>Architecture mécanique de la télécommande</b><p>Placement ergonomique des commandes, comme sur une manette de mini-buggy : potentiomètre de puissance vertical à gauche, direction horizontale, klaxon sur la tranche pour l'actionner à l'index sans lâcher les potentiomètres.</p></div></div>
+          <div class="kart-role-item"><span class="kart-role-n">02</span><div><b>Traitement numérique de l'émetteur</b><p>Choix de l'ATmega328P, affectation des broches (entrées analogiques pour les potentiomètres, sortie de la trame NEC, klaxon) et codage des octets d'adresse et de donnée.</p></div></div>
+          <div class="kart-role-item"><span class="kart-role-n">03</span><div><b>Répétitivité des trames</b><p>Règles d'émission : nouvelle trame à chaque changement, répétition toutes les 333 ms sinon (tolérance ±10 %), programmées sous Arduino en C.</p></div></div>
+          <div class="kart-role-item"><span class="kart-role-n">04</span><div><b>Relecture et vérification</b><p>Relecture des parties IHM, puissance infrarouge et dimensions, puis co-rédaction du dossier de vérification et de sa conclusion.</p></div></div>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Résultat</div>
+        <div class="projet-section-h">Vérification et retour d'expérience</div>
+        <div class="kart-result">
+          <p class="projet-text">Les exigences ont été vérifiées une par une : trames NEC relevées à l'oscilloscope, mesures sur alimentation de laboratoire, dimensions au pied à coulisse. <b>Toutes les exigences du cahier des charges sont conformes</b>, et le budget est tenu : 83 € TTC pour un plafond de 160 €.</p>
+          <p class="projet-text">Seule différence avec les indications du cahier des charges : la LED de connexion est <b>verte</b> au lieu de bleue. Cette couleur n'était qu'une recommandation dans les commentaires, pas une exigence. C'est donc un simple choix esthétique, sans effet sur la conformité.</p>
+          <div class="kart-lesson"><div class="kart-lesson-t">Ce que j'en retiens</div><p>Bien lire un cahier des charges, c'est distinguer ce qui est exigé de ce qui est seulement conseillé. Et relier chaque exigence à un essai précis permet de prouver la conformité du produit, pas seulement de l'affirmer.</p></div>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Stack technique</div>
+        <div class="projet-section-h">Technologies utilisées</div>
+        <div class="tech-list">
+          <span class="tech-badge">ATmega328P</span><span class="tech-badge">Arduino · C</span><span class="tech-badge">Protocole NEC</span><span class="tech-badge">Infrarouge</span><span class="tech-badge">Proteus ISIS</span><span class="tech-badge">Proteus ARES</span><span class="tech-badge">PWM</span><span class="tech-badge">Moteur brushless</span><span class="tech-badge">Servomoteur</span><span class="tech-badge">LiPo 2S</span><span class="tech-badge">Oscilloscope</span><span class="tech-badge">Cycle en V · ISO 9001</span>
+        </div>
+
+        <div class="projet-section-title" style="margin-top:3.5rem">// Compétences BUT GEII</div>
+        <div class="projet-section-h">Compétences mobilisées</div>
+        <div class="kart-comps">
+          <div class="kart-comp" style="--comp:#e60000">
+            <h3>Concevoir</h3>
+            <p>Avec Axel Mallet, j&#x27;ai conçu le traitement numérique de la télécommande : choix du microcontrôleur ATmega328P, conversion analogique-numérique des deux potentiomètres et construction des trames infrarouges NEC. J&#x27;ai aussi défini l&#x27;architecture mécanique de la télécommande pour une prise en main ergonomique.</p>
+            <button class="comp-link" style="color:#e60000" onclick="showPage('comp-concevoir')">Voir la compétence Concevoir →</button>
+          </div>
+          <div class="kart-comp" style="--comp:#ff8c3a">
+            <h3>Vérifier</h3>
+            <p>Chaque exigence du cahier des charges a été confrontée à un essai : trames NEC relevées à l&#x27;oscilloscope, mesures sur alimentation de laboratoire, dimensions au pied à coulisse. Toutes les exigences ont été déclarées conformes dans la matrice de conformité du produit.</p>
+            <button class="comp-link" style="color:#ff8c3a" onclick="showPage('comp-verifier')">Voir la compétence Vérifier →</button>
+          </div>
+          <div class="kart-comp" style="--comp:#00b050">
+            <h3>Implanter</h3>
+            <p>Fabrication en équipe des cartes émetteur et récepteur à partir des dossiers de fabrication (schéma ISIS, routage ARES, soudure des composants traversants), puis mise en service et preuve de conformité via la matrice de conformité du produit.</p>
+            <button class="comp-link" style="color:#00b050" onclick="showPage('comp-implanter')">Voir la compétence Implanter →</button>
+          </div>
+          <div class="kart-comp" style="--comp:#d966c8">
+            <h3>Manager</h3>
+            <p>Projet mené à huit avec un binôme rédacteur / relecteur pour chaque partie des dossiers de conception, fabrication et vérification, sur un délai de 58 h et avec un budget tenu : 83 € TTC pour un plafond de 160 €.</p>
+            <button class="comp-link" style="color:#d966c8" onclick="showPage('comp-manager')">Voir la compétence Manager →</button>
           </div>
         </div>
       </div>
@@ -1264,7 +1479,7 @@
         <div class="projet-meta">
           <div class="meta-item"><div class="meta-label">Sous-compétences</div><div class="meta-value">4</div></div>
           <div class="meta-item"><div class="meta-label">Apprentissages critiques</div><div class="meta-value">8</div></div>
-          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">1</div></div>
+          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">2</div></div>
         </div>
       </div>
       <div class="comp-page-body">
@@ -1295,7 +1510,14 @@
               <div class="card-corner"></div>
               <div class="card-tag">Projet · ce que j'ai appris</div>
               <h3>Thermomètre de bain</h3>
-              <p>Lors de ce projet, j’ai appris à concevoir une carte électronique avec des capteurs, des AOP (amplificateurs opérationnels) et des portes logiques. Dans ce projet, les portes logiques et les AOP servent à créer des seuils permettant l’allumage des LED.</p>
+              <p>Avec Rafaël Granero, j&#x27;ai conçu l&#x27;étage de traitement : deux AOP MCP6002 montés en comparateurs et une porte NOR SN74HC02N pour générer les informations « eau froide », « eau tiède » et « eau chaude ». J&#x27;ai aussi choisi les trois LED et calculé leurs résistances pour obtenir 50 mcd.</p>
+              <div class="card-cta">Voir le projet</div>
+            </div>
+            <div class="card" onclick="showPage('projet-kart')">
+              <div class="card-corner"></div>
+              <div class="card-tag">Projet · ce que j'ai appris</div>
+              <h3>Kart à hélice</h3>
+              <p>Avec Axel Mallet, j&#x27;ai conçu le traitement numérique de la télécommande : choix du microcontrôleur ATmega328P, conversion analogique-numérique des deux potentiomètres et construction des trames infrarouges NEC. J&#x27;ai aussi défini l&#x27;architecture mécanique de la télécommande pour une prise en main ergonomique.</p>
               <div class="card-cta">Voir le projet</div>
             </div>
         </div>
@@ -1319,7 +1541,7 @@
         <div class="projet-meta">
           <div class="meta-item"><div class="meta-label">Sous-compétences</div><div class="meta-value">2</div></div>
           <div class="meta-item"><div class="meta-label">Apprentissages critiques</div><div class="meta-value">8</div></div>
-          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">1</div></div>
+          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">2</div></div>
         </div>
       </div>
       <div class="comp-page-body">
@@ -1342,7 +1564,14 @@
               <div class="card-corner"></div>
               <div class="card-tag">Projet · ce que j'ai appris</div>
               <h3>Thermomètre de bain</h3>
-              <p>Dans ce projet, j’ai appris à vérifier le fonctionnement des AOP et des portes logiques à travers des simulations sur ISIS. J’ai également appris à vérifier le fonctionnement et la continuité des pistes à l’aide d’un multimètre.</p>
+              <p>Avec Lily Brito--Boyer, j&#x27;ai mené les essais de vérification : seuils mesurés en étuve (36,0 °C et 39,2 °C), autonomie calculée à partir de la consommation réelle (44 h pour 24 h exigées) et intensité de chaque LED (entre 46 et 52 mcd pour 45 à 55 mcd attendus).</p>
+              <div class="card-cta">Voir le projet</div>
+            </div>
+            <div class="card" onclick="showPage('projet-kart')">
+              <div class="card-corner"></div>
+              <div class="card-tag">Projet · ce que j'ai appris</div>
+              <h3>Kart à hélice</h3>
+              <p>Chaque exigence du cahier des charges a été confrontée à un essai : trames NEC relevées à l&#x27;oscilloscope, mesures sur alimentation de laboratoire, dimensions au pied à coulisse. Toutes les exigences ont été déclarées conformes dans la matrice de conformité du produit.</p>
               <div class="card-cta">Voir le projet</div>
             </div>
         </div>
@@ -1405,7 +1634,7 @@
         <div class="projet-meta">
           <div class="meta-item"><div class="meta-label">Sous-compétences</div><div class="meta-value">2</div></div>
           <div class="meta-item"><div class="meta-label">Apprentissages critiques</div><div class="meta-value">5</div></div>
-          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">0</div></div>
+          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">2</div></div>
         </div>
       </div>
       <div class="comp-page-body">
@@ -1423,7 +1652,22 @@
           </div>
         <div class="projet-section-title" style="margin-top:3.5rem">// Mise en pratique</div>
         <div class="projet-section-h">Projets associés</div>
-        <p class="comp-empty">Aucun projet associé pour le moment : cette compétence sera mise en œuvre lors des prochains projets et du stage.</p>
+        <div class="projects-grid">
+            <div class="card" onclick="showPage('projet-kart')">
+              <div class="card-corner"></div>
+              <div class="card-tag">Projet · ce que j'ai appris</div>
+              <h3>Kart à hélice</h3>
+              <p>Fabrication en équipe des cartes émetteur et récepteur à partir des dossiers de fabrication (schéma ISIS, routage ARES, soudure des composants traversants), puis mise en service et preuve de conformité via la matrice de conformité du produit.</p>
+              <div class="card-cta">Voir le projet</div>
+            </div>
+            <div class="card" onclick="showPage('projet-thermometre')">
+              <div class="card-corner"></div>
+              <div class="card-tag">Projet · ce que j'ai appris</div>
+              <h3>Thermomètre de bain</h3>
+              <p>Fabrication de la carte double face (insolation, gravure, soudure), puis mise sous tension et essais sur le prototype. La matrice de conformité finale montre que toutes les exigences du cahier des charges sont respectées.</p>
+              <div class="card-cta">Voir le projet</div>
+            </div>
+        </div>
         <div class="comp-nav">
           <button class="comp-nav-btn" style="--comp:#f2c200" onclick="showPage('comp-maintenir')">← Maintenir</button>
           <button class="comp-nav-btn" style="--comp:#d966c8" onclick="showPage('comp-manager')">Manager →</button>
@@ -1444,7 +1688,7 @@
         <div class="projet-meta">
           <div class="meta-item"><div class="meta-label">Sous-compétences</div><div class="meta-value">3</div></div>
           <div class="meta-item"><div class="meta-label">Apprentissages critiques</div><div class="meta-value">1</div></div>
-          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">0</div></div>
+          <div class="meta-item"><div class="meta-label">Projets associés</div><div class="meta-value">2</div></div>
         </div>
       </div>
       <div class="comp-page-body">
@@ -1466,7 +1710,22 @@
           </div>
         <div class="projet-section-title" style="margin-top:3.5rem">// Mise en pratique</div>
         <div class="projet-section-h">Projets associés</div>
-        <p class="comp-empty">Aucun projet associé pour le moment : cette compétence sera mise en œuvre lors des prochains projets et du stage.</p>
+        <div class="projects-grid">
+            <div class="card" onclick="showPage('projet-kart')">
+              <div class="card-corner"></div>
+              <div class="card-tag">Projet · ce que j'ai appris</div>
+              <h3>Kart à hélice</h3>
+              <p>Projet mené à huit avec un binôme rédacteur / relecteur pour chaque partie des dossiers de conception, fabrication et vérification, sur un délai de 58 h et avec un budget tenu : 83 € TTC pour un plafond de 160 €.</p>
+              <div class="card-cta">Voir le projet</div>
+            </div>
+            <div class="card" onclick="showPage('projet-thermometre')">
+              <div class="card-corner"></div>
+              <div class="card-tag">Projet · ce que j'ai appris</div>
+              <h3>Thermomètre de bain</h3>
+              <p>Projet mené à quatre en binômes rédacteur / relecteur, avec un planning de développement suivi sur 40 h et un budget de 7,32 € TTC pour un plafond de 20 €.</p>
+              <div class="card-cta">Voir le projet</div>
+            </div>
+        </div>
         <div class="comp-nav">
           <button class="comp-nav-btn" style="--comp:#00b050" onclick="showPage('comp-implanter')">← Implanter</button>
           <button class="comp-nav-btn" style="--comp:#e60000" onclick="showPage('comp-concevoir')">Concevoir →</button>
