@@ -788,11 +788,30 @@
     .tdb-res-t { font-size: 0.82rem; color: var(--text-muted); }
     .tdb-res-t::before { content: '✓ '; color: #00b050; font-weight: 700; }
 
+    /* ── Section CV ── */
+    #cv-section { border-top: 1px solid var(--border); }
+    .cv-inner { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:4rem; align-items:start; margin-top:2.5rem; }
+    .cv-lead { color:var(--text-muted); font-size:1.08rem; line-height:1.75; margin-bottom:2rem; }
+    .cv-lead b { color:var(--text); }
+    .cv-facts { list-style:none; padding:0; margin:0 0 2.2rem; border-top:1px solid var(--border); }
+    .cv-facts li { display:grid; grid-template-columns: 170px 1fr; gap:1rem; padding:0.85rem 0; border-bottom:1px solid var(--border); color:var(--text); font-size:1rem; line-height:1.5; }
+    .cv-facts li span { font-family:'Share Tech Mono',monospace; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--rouge-vif); padding-top:0.2rem; }
+    .cv-facts small { color:var(--text-muted); font-size:0.88rem; }
+    .cv-btns a { text-decoration:none; display:inline-flex; align-items:center; }
+    .cv-preview { position:relative; background:var(--card-bg); border:1px solid var(--border); padding:0.8rem; cursor:zoom-in; transition:border-color .2s, transform .2s; }
+    .cv-preview:hover { border-color:var(--rouge); transform:translateY(-3px); }
+    .cv-preview img { width:100%; height:auto; display:block; }
+    .cv-zoom { position:absolute; right:1.4rem; bottom:1.4rem; font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; background:rgba(0,0,0,0.75); color:#fff; padding:0.35rem 0.7rem; opacity:0; transition:opacity .2s; }
+    .cv-preview:hover .cv-zoom { opacity:1; }
+
     .mes-ico { width:42px; height:32px; color:var(--rouge-vif); display:block; }
     .kicad-ico { width:56px; height:56px; margin:-11px 0; color:#314CB0; display:block; }
     body:not([data-theme="light"]) .kicad-ico { color:#6d8cf0; }
     .tool-card .tool-name { line-height:1.35; }
     @media (max-width: 900px) {
+      .cv-inner { grid-template-columns:1fr; gap:2.5rem; }
+      .cv-facts li { grid-template-columns:1fr; gap:0.2rem; }
+
       section, nav, footer, .projet-hero, .projet-body { padding-left:2rem; padding-right:2rem; }
       #hero { padding:6rem 2rem 4rem; }
       .stats-bar { grid-template-columns:1fr 1fr; }
@@ -882,6 +901,7 @@
           <li><a onclick="navGo('accueil', 'outils')">Outils &amp; logiciels</a></li>
         </ul>
       </li>
+      <li><a onclick="navGo('accueil', 'cv-section')">CV</a></li>
       <li><a onclick="navGo('accueil', 'contact-section')">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -906,6 +926,7 @@
         </p>
         <div class="btn-group">
           <button class="btn btn-primary" onclick="showPage('accueil', 'projets-section')">Voir les projets</button>
+          <button class="btn btn-outline" onclick="showPage('accueil', 'cv-section')">Mon CV</button>
           <button class="btn btn-outline" onclick="showPage('accueil', 'contact-section')">Me contacter</button>
         </div>
       </div>
@@ -961,9 +982,9 @@
             <div class="tl-dot"></div>
             <div class="tl-content">
               <div class="tl-date">2022 — 2025</div>
-              <div class="tl-title">Lycée Général</div>
-              <div class="tl-desc">Formation générale<br>avec spécialités<br>scientifiques.</div>
-              <span class="tl-badge">Bac Général</span>
+              <div class="tl-title">Lycée Général<br>Victor Louis</div>
+              <div class="tl-desc">Talence.<br>Maths · Physique ·<br>Informatique, puis<br>Maths expertes.</div>
+              <span class="tl-badge">Bac général</span>
             </div>
           </div>
 
@@ -971,9 +992,19 @@
             <div class="tl-dot"></div>
             <div class="tl-content">
               <div class="tl-date">2025 — 2026</div>
-              <div class="tl-title">1ère Année<br>GEII</div>
-              <div class="tl-desc">Génie Électrique<br>et Informatique<br>Industrielle.</div>
-              <span class="tl-badge current">En cours</span>
+              <div class="tl-title">1ère Année<br>BUT GEII</div>
+              <div class="tl-desc">IUT de Bordeaux,<br>Gradignan.<br>+ DU Robotique<br>(double formation).</div>
+              <span class="tl-badge">Terminée</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-date">2025 — 2026</div>
+              <div class="tl-title">Certifications</div>
+              <div class="tl-desc">Permis B<br>(nov. 2025).<br>Habilitation électrique<br>B0V · B1V (2026).</div>
+              <span class="tl-badge">Obtenues</span>
             </div>
           </div>
 
@@ -981,8 +1012,28 @@
             <div class="tl-dot"></div>
             <div class="tl-content">
               <div class="tl-date">2026 — 2027</div>
-              <div class="tl-title">2ème Année<br>GEII</div>
-              <div class="tl-desc">Approfondissement<br>électronique &amp;<br>automatisme.</div>
+              <div class="tl-title">2ème Année<br>BUT GEII</div>
+              <div class="tl-desc">Parcours ESE :<br>Électronique &amp;<br>Systèmes Embarqués.<br>+ AOP MPUP.</div>
+              <span class="tl-badge current">En cours</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-date">2027</div>
+              <div class="tl-title">Stage<br>BUT 2</div>
+              <div class="tl-desc">Électronique &amp;<br>systèmes embarqués.</div>
+              <span class="tl-badge">Recherché</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-date">2027 — 2028</div>
+              <div class="tl-title">3ème Année<br>BUT GEII</div>
+              <div class="tl-desc">Parcours ESE.</div>
               <span class="tl-badge">À venir</span>
             </div>
           </div>
@@ -1174,6 +1225,32 @@
 
 
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv-section">
+      <div class="section-title">// Curriculum vitae</div>
+      <h2>Mon CV</h2>
+      <div class="cv-inner">
+        <div class="cv-info">
+          <p class="cv-lead">Étudiant en 2<sup>e</sup> année de BUT GEII, parcours <b>Électronique et Systèmes Embarqués</b>, je recherche un <b>stage</b> dans l'électronique et les systèmes embarqués.</p>
+          <ul class="cv-facts">
+            <li><span>Formation</span><div>BUT GEII · IUT de Bordeaux, Gradignan<br><small>+ DU Robotique (double formation)</small></div></li>
+            <li><span>Conception</span><div>ISIS · ARES · KiCad</div></li>
+            <li><span>Programmation</span><div>C · C++ · Python</div></li>
+            <li><span>Modélisation 3D</span><div>Onshape · Blender</div></li>
+            <li><span>Certifications</span><div>Habilitation électrique B0V / B1V · Permis B</div></li>
+            <li><span>Langues</span><div>Français (maternelle) · Anglais B1</div></li>
+          </ul>
+          <div class="btn-group cv-btns">
+            <a class="btn btn-primary" href="Thomas_HENRY_CV.pdf" download>Télécharger le CV (PDF)</a>
+            <a class="btn btn-outline" href="Thomas_HENRY_CV.pdf" target="_blank" rel="noopener">Ouvrir dans un onglet</a>
+          </div>
+        </div>
+        <div class="cv-preview" onclick="openLightbox('cv_thomas_henry.jpg')" title="Agrandir">
+          <img src="cv_thomas_henry.jpg" alt="Aperçu du CV de Thomas Henry" loading="lazy"/>
+          <div class="cv-zoom">Cliquer pour agrandir</div>
         </div>
       </div>
     </section>
@@ -1956,6 +2033,7 @@
     function openLightbox(src) {
       const lb = document.getElementById('lightbox');
       if (!lb) return;
+      if (lb.parentElement !== document.body) document.body.appendChild(lb);
       document.getElementById('lightbox-img').src = src;
       lb.style.display = 'flex';
     }
